@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CISA Study Bot — Adaptive Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#f3f0ec;--color-surface-offset-2:#edeae5;
+--color-surface-dynamic:#e6e4df;--color-divider:#dcd9d5;--color-border:#d4d1ca;
+--color-text:#28251d;--color-text-muted:#7a7974;--color-text-faint:#bab9b4;--color-text-inverse:#f9f8f4;
+--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-active:#0f3638;--color-primary-highlight:#cedcd8;
+--color-success:#437a22;--color-success-hover:#2e5c10;--color-success-highlight:#d4dfcc;
+--color-error:#a12c7b;--color-error-hover:#7d1e5e;--color-error-highlight:#e0ced7;
+--color-warning:#964219;--color-warning-highlight:#ddcfc6;
+--color-orange:#da7101;--color-blue:#006494;--color-purple:#7a39bb;
+--color-gold:#d19900;
+--radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
+--shadow-sm:0 1px 2px oklch(0.2 0.01 80/.06);--shadow-md:0 4px 12px oklch(0.2 0.01 80/.08);--shadow-lg:0 12px 32px oklch(0.2 0.01 80/.12);
+--font-body:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;
+--text-xs:clamp(.75rem,.7rem+.25vw,.875rem);--text-sm:clamp(.875rem,.8rem+.35vw,1rem);
+--text-base:clamp(1rem,.95rem+.25vw,1.125rem);--text-lg:clamp(1.125rem,1rem+.75vw,1.5rem);
+--text-xl:clamp(1.5rem,1.2rem+1.25vw,2.25rem);
+--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;
+--transition-interactive:180ms cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"]{
+--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#1d1c1a;--color-surface-offset-2:#22211f;
+--color-surface-dynamic:#2d2c2a;--color-divider:#262523;--color-border:#393836;
+--color-text:#cdccca;--color-text-muted:#797876;--color-text-faint:#5a5957;--color-text-inverse:#2b2a28;
+--color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-active:#1a626b;--color-primary-highlight:#313b3b;
+--color-success:#6daa45;--color-success-highlight:#3a4435;
+--color-error:#d163a7;--color-error-highlight:#4c3d46;
+--color-warning:#bb653b;--color-warning-highlight:#564942;
+--color-orange:#fdab43;--color-blue:#5591c7;--color-purple:#a86fdf;
+--color-gold:#e8af34;
+--shadow-sm:0 1px 2px oklch(0 0 0/.2);--shadow-md:0 4px 12px oklch(0 0 0/.3);--shadow-lg:0 12px 32px oklch(0 0 0/.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);line-height:1.6}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+a,button,[role="button"],input,select{transition:color var(--transition-interactive),background var(--transition-interactive),border-color var(--transition-interactive),box-shadow var(--transition-interactive)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Layout */
+.app{display:grid;grid-template-columns:280px 1fr;grid-template-rows:auto 1fr;height:100dvh;overflow:hidden}
+.header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-6);background:var(--color-surface);border-bottom:1px solid var(--color-divider);gap:var(--space-4)}
+.header h1{font-size:var(--text-lg);font-weight:600;display:flex;align-items:center;gap:var(--space-2)}
+.header-actions{display:flex;align-items:center;gap:var(--space-3)}
+.sidebar{background:var(--color-surface);border-right:1px solid var(--color-divider);overflow-y:auto;padding:var(--space-4)}
+.main{overflow-y:auto;padding:var(--space-8)}
+
+/* Sidebar */
+.sidebar-section{margin-bottom:var(--space-6)}
+.sidebar-title{font-size:var(--text-xs);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted);margin-bottom:var(--space-3)}
+.domain-btn{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);font-size:var(--text-sm);text-align:left;margin-bottom:var(--space-1);position:relative}
+.domain-btn:hover{background:var(--color-surface-offset)}
+.domain-btn.active{background:var(--color-primary-highlight);color:var(--color-primary);font-weight:600}
+.domain-btn .badge{margin-left:auto;font-size:var(--text-xs);font-family:var(--font-mono);padding:1px 6px;border-radius:var(--radius-full);background:var(--color-surface-offset);color:var(--color-text-muted);font-weight:500}
+.domain-btn .badge.weak{background:oklch(from var(--color-error) l c h/.15);color:var(--color-error)}
+.domain-btn .badge.strong{background:oklch(from var(--color-success) l c h/.15);color:var(--color-success)}
+.domain-btn .badge.medium{background:oklch(from var(--color-gold) l c h/.15);color:var(--color-gold)}
+
+/* Stats cards */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3);margin-bottom:var(--space-6)}
+.stat-card{background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h/.08);border-radius:var(--radius-lg);padding:var(--space-4)}
+.stat-card .label{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500;margin-bottom:var(--space-1)}
+.stat-card .value{font-size:var(--text-lg);font-weight:700;font-family:var(--font-mono)}
+.stat-card .sub{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1)}
+
+/* Progress bars */
+.progress-bar{height:6px;background:var(--color-surface-offset);border-radius:var(--radius-full);overflow:hidden;margin-top:var(--space-2)}
+.progress-bar .fill{height:100%;border-radius:var(--radius-full);transition:width .6s cubic-bezier(.16,1,.3,1)}
+
+/* Question card */
+.question-card{background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h/.08);border-radius:var(--radius-xl);padding:var(--space-8);max-width:800px;margin:0 auto var(--space-6);box-shadow:var(--shadow-sm)}
+.question-meta{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}
+.question-meta .tag{font-size:var(--text-xs);padding:2px 10px;border-radius:var(--radius-full);font-weight:500}
+.tag-domain{background:var(--color-primary-highlight);color:var(--color-primary)}
+.tag-difficulty{background:var(--color-surface-offset);color:var(--color-text-muted)}
+.tag-weak{background:oklch(from var(--color-error) l c h/.12);color:var(--color-error)}
+.tag-strategic{background:oklch(from var(--color-gold) l c h/.15);color:var(--color-gold)}
+.question-number{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-faint)}
+.question-text{font-size:var(--text-base);line-height:1.7;margin-bottom:var(--space-6);font-weight:450}
+
+/* Options */
+.options-list{display:flex;flex-direction:column;gap:var(--space-3)}
+.option-btn{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-4);border:1.5px solid var(--color-border);border-radius:var(--radius-lg);text-align:left;font-size:var(--text-sm);line-height:1.6;transition:all var(--transition-interactive)}
+.option-btn:hover:not(.disabled){border-color:var(--color-primary);background:oklch(from var(--color-primary) l c h/.04)}
+.option-btn .letter{flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);background:var(--color-surface-offset);font-weight:600;font-size:var(--text-sm);font-family:var(--font-mono)}
+.option-btn.selected{border-color:var(--color-primary);background:oklch(from var(--color-primary) l c h/.06)}
+.option-btn.selected .letter{background:var(--color-primary);color:var(--color-text-inverse)}
+.option-btn.correct{border-color:var(--color-success);background:var(--color-success-highlight)}
+.option-btn.correct .letter{background:var(--color-success);color:white}
+.option-btn.wrong{border-color:var(--color-error);background:var(--color-error-highlight)}
+.option-btn.wrong .letter{background:var(--color-error);color:white}
+.option-btn.disabled{pointer-events:none}
+
+/* Explanation panel */
+.explanation-panel{margin-top:var(--space-6);border-top:1px solid var(--color-divider);padding-top:var(--space-6);animation:fadeIn .3s ease}
+.explanation-title{font-size:var(--text-sm);font-weight:600;margin-bottom:var(--space-4);display:flex;align-items:center;gap:var(--space-2)}
+.explanation-item{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);margin-bottom:var(--space-2);font-size:var(--text-sm);line-height:1.7}
+.explanation-item.correct-exp{background:var(--color-success-highlight);border-left:3px solid var(--color-success)}
+.explanation-item.wrong-exp{background:var(--color-surface-offset)}
+.explanation-item strong{font-weight:600}
+
+/* Study notes */
+.study-notes{background:oklch(from var(--color-blue) l c h/.06);border:1px solid oklch(from var(--color-blue) l c h/.15);border-radius:var(--radius-lg);padding:var(--space-5);margin-top:var(--space-4)}
+.study-notes h4{font-size:var(--text-sm);font-weight:600;color:var(--color-blue);margin-bottom:var(--space-2);display:flex;align-items:center;gap:var(--space-2)}
+.study-notes p,.study-notes li{font-size:var(--text-sm);line-height:1.7;color:var(--color-text-muted)}
+.study-notes ul{padding-left:var(--space-5);margin-top:var(--space-2)}
+.study-notes li{margin-bottom:var(--space-1)}
+
+/* Weakness report */
+.weakness-panel{background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h/.08);border-radius:var(--radius-xl);padding:var(--space-6);max-width:800px;margin:0 auto var(--space-6)}
+.weakness-panel h3{font-size:var(--text-lg);font-weight:600;margin-bottom:var(--space-4)}
+.weakness-item{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider)}
+.weakness-item:last-child{border-bottom:none}
+.weakness-item .topic{flex:1;font-size:var(--text-sm);font-weight:500}
+.weakness-item .accuracy{font-family:var(--font-mono);font-size:var(--text-sm);font-weight:600;min-width:50px;text-align:right}
+.weakness-item .bar{flex:0 0 120px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-5);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:500;transition:all var(--transition-interactive)}
+.btn-primary{background:var(--color-primary);color:var(--color-text-inverse)}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.btn-secondary{background:var(--color-surface-offset);color:var(--color-text)}
+.btn-secondary:hover{background:var(--color-surface-dynamic)}
+.btn-ghost{color:var(--color-text-muted)}
+.btn-ghost:hover{color:var(--color-text);background:var(--color-surface-offset)}
+
+/* Theme toggle */
+.theme-toggle{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full);color:var(--color-text-muted)}
+.theme-toggle:hover{background:var(--color-surface-offset);color:var(--color-text)}
+
+/* Modes panel */
+.mode-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);max-width:800px;margin:0 auto var(--space-6)}
+.mode-card{background:var(--color-surface);border:1.5px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);cursor:pointer;transition:all var(--transition-interactive)}
+.mode-card:hover{border-color:var(--color-primary);box-shadow:var(--shadow-md)}
+.mode-card.recommended{border-color:var(--color-primary);background:oklch(from var(--color-primary) l c h/.04)}
+.mode-card .icon{font-size:1.5rem;margin-bottom:var(--space-3)}
+.mode-card h3{font-size:var(--text-sm);font-weight:600;margin-bottom:var(--space-1)}
+.mode-card p{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.5}
+.mode-card .rec-badge{font-size:var(--text-xs);color:var(--color-primary);font-weight:600;margin-top:var(--space-2)}
+
+/* Navigation actions */
+.nav-actions{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto}
+
+/* Session summary */
+.session-summary{text-align:center;max-width:600px;margin:0 auto}
+.session-summary .score{font-size:var(--text-xl);font-weight:700;font-family:var(--font-mono);margin:var(--space-4) 0}
+
+/* Streak */
+.streak-indicator{display:flex;gap:3px;align-items:center}
+.streak-dot{width:8px;height:8px;border-radius:var(--radius-full);background:var(--color-surface-dynamic)}
+.streak-dot.correct{background:var(--color-success)}
+.streak-dot.wrong{background:var(--color-error)}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.animate-in{animation:fadeIn .3s ease}
+
+/* Mobile */
+@media(max-width:768px){
+.app{grid-template-columns:1fr}
+.sidebar{display:none;position:fixed;inset:0;z-index:100;padding-top:60px}
+.sidebar.open{display:block}
+.main{padding:var(--space-4)}
+.question-card{padding:var(--space-5)}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.header h1 span{display:none}
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--color-border);border-radius:var(--radius-full)}
+::-webkit-scrollbar-thumb:hover{background:var(--color-text-faint)}
+
+/* Loading */
+.loading-overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--color-bg);z-index:1000;gap:var(--space-4)}
+.loading-overlay h2{font-size:var(--text-lg);font-weight:600}
+.loading-overlay p{color:var(--color-text-muted);font-size:var(--text-sm)}
+.spinner{width:40px;height:40px;border:3px solid var(--color-border);border-top-color:var(--color-primary);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="loading" class="loading-overlay">
+  <div class="spinner"></div>
+  <h2>Loading CISA Question Bank</h2>
+  <p>Importing 932 questions from your book...</p>
+</div>
+
+<div class="app" id="app" style="display:none">
+  <header class="header">
+    <h1>📘 <span>CISA Study Bot</span></h1>
+    <div class="header-actions">
+      <div class="streak-indicator" id="streakIndicator"></div>
+      <button class="btn btn-ghost" id="btnReset" title="Reset Progress">↺ Reset</button>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Study Mode</div>
+      <button class="domain-btn active" data-mode="smart" id="modeSmartBtn">🎯 Smart Study<span class="badge" id="smartBadge">AI</span></button>
+      <button class="domain-btn" data-mode="weakness">🔥 Focus Weakness</button>
+      <button class="domain-btn" data-mode="exam">📝 Mock Exam</button>
+      <button class="domain-btn" data-mode="review">📊 Dashboard</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Domains</div>
+      <button class="domain-btn" data-domain="1">D1 · Audit Process<span class="badge" id="d1badge">—</span></button>
+      <button class="domain-btn" data-domain="2">D2 · Governance<span class="badge" id="d2badge">—</span></button>
+      <button class="domain-btn" data-domain="3">D3 · Acquisition<span class="badge" id="d3badge">—</span></button>
+      <button class="domain-btn" data-domain="4">D4 · Operations<span class="badge" id="d4badge">—</span></button>
+      <button class="domain-btn" data-domain="5">D5 · Protection<span class="badge" id="d5badge">—</span></button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Quick Stats</div>
+      <div style="font-size:var(--text-sm);color:var(--color-text-muted)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">Attempted <span id="sideAttempted" style="font-family:var(--font-mono);color:var(--color-text)">0</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px">Accuracy <span id="sideAccuracy" style="font-family:var(--font-mono);color:var(--color-text)">—</span></div>
+        <div style="display:flex;justify-content:space-between">Streak <span id="sideStreak" style="font-family:var(--font-mono);color:var(--color-text)">0</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+    <!-- Content injected by JS -->
+  </main>
+</div>
+
+<script>
+// ============================================================
+// CISA ADAPTIVE STUDY BOT ENGINE
+// ============================================================
+
+let QUESTIONS = [];
+let STATE = {
+  answers: {},        // questionId -> {selected, correct, timestamp, domain, responseTime}
+  domainStats: {},    // domain -> {correct, wrong, total, keywords:{}}
+  currentQuestion: null,
+  currentMode: 'smart',
+  currentDomain: null,
+  sessionCorrect: 0,
+  sessionWrong: 0,
+  sessionStart: Date.now(),
+  streak: 0,
+  maxStreak: 0,
+  recentResults: [],  // last 10 results for streak display
+  weakTopics: [],
+  questionQueue: [],
+  examQuestions: [],
+  examIndex: 0,
+  examAnswers: {},
+};
+
+// Domain metadata
+const DOMAINS = {
+  1: {name:'Information System Auditing Process', short:'Audit Process', weight:21, color:'var(--color-primary)'},
+  2: {name:'Governance and Management of IT', short:'Governance', weight:18, color:'var(--color-blue)'},
+  3: {name:'IS Acquisition, Development & Implementation', short:'Acquisition', weight:12, color:'var(--color-purple)'},
+  4: {name:'IS Operations and Business Resilience', short:'Operations', weight:23, color:'var(--color-orange)'},
+  5: {name:'Protection of Information Assets', short:'Protection', weight:26, color:'var(--color-success)'},
+};
+
+// CISA topic keywords for classification
+const TOPIC_KEYWORDS = {
+  'risk_assessment': ['risk assessment','risk-based','risk analysis','risk management','risk appetite','residual risk','inherent risk','risk register','risk treatment','risk response'],
+  'audit_planning': ['audit plan','audit charter','audit scope','audit objective','engagement letter','audit program','audit schedule','audit committee'],
+  'audit_evidence': ['audit evidence','sufficient evidence','competent evidence','audit finding','audit documentation','working papers','audit trail'],
+  'sampling': ['sampling','sample size','statistical sampling','attribute sampling','variable sampling','stop-or-go','discovery sampling','stratified'],
+  'caats': ['CAAT','computer-assisted','data analytics','generalized audit software','test data','integrated test facility','embedded audit'],
+  'it_governance': ['IT governance','COBIT','governance framework','board of directors','steering committee','IT strategy','strategic alignment','value delivery'],
+  'change_management': ['change management','change control','change request','change advisory','configuration management','release management','patch management'],
+  'sdlc': ['SDLC','system development','software development','agile','waterfall','prototype','requirements','design phase','testing phase','implementation phase'],
+  'project_management': ['project management','project plan','project risk','scope creep','milestone','deliverable','project governance','project charter'],
+  'bcdr': ['business continuity','disaster recovery','BCP','DRP','recovery point','recovery time','RPO','RTO','backup','hot site','warm site','cold site','resilience'],
+  'incident_management': ['incident management','incident response','security incident','incident handling','escalation','forensic'],
+  'access_control': ['access control','authentication','authorization','identity management','SSO','single sign-on','multi-factor','MFA','biometric','password','privilege','role-based','RBAC','least privilege'],
+  'network_security': ['network security','firewall','IDS','IPS','intrusion','VPN','DMZ','network segmentation','encryption','TLS','SSL','network architecture'],
+  'data_classification': ['data classification','data protection','data privacy','PII','personal data','encryption','data loss prevention','DLP','data governance','data lifecycle','data retention'],
+  'vulnerability_management': ['vulnerability','penetration test','pen test','vulnerability scan','threat','exploit','patch','security assessment','ethical hacking'],
+  'cloud_computing': ['cloud','SaaS','PaaS','IaaS','cloud security','cloud computing','virtual','virtualization','hypervisor','container'],
+  'compliance': ['compliance','regulatory','regulation','GDPR','SOX','HIPAA','audit standard','ISACA standard','professional standard','code of ethics','independence','objectivity'],
+  'outsourcing': ['outsourcing','third party','vendor','SLA','service level','right to audit','vendor management','service provider','subcontractor'],
+};
+
+// Classify a question into topics based on keywords
+function classifyQuestion(q) {
+  const text = (q.question + ' ' + Object.values(q.options).join(' ')).toLowerCase();
+  const topics = [];
+  for (const [topic, keywords] of Object.entries(TOPIC_KEYWORDS)) {
+    if (keywords.some(kw => text.includes(kw.toLowerCase()))) {
+      topics.push(topic);
+    }
+  }
+  return topics.length ? topics : ['general'];
+}
+
+// ============================================================
+// STRATEGIC QUESTION SELECTION (Spaced Repetition + Weakness)
+// ============================================================
+
+function getSmartQuestion() {
+  // Priority system:
+  // 1. Previously wrong questions not yet retried (40% chance)
+  // 2. Questions from weakest domain/topic (35% chance)
+  // 3. Unseen questions from domains weighted by exam weight (20%)
+  // 4. Random unseen (5%)
+
+  const answered = new Set(Object.keys(STATE.answers).map(Number));
+  const wrongQIds = Object.entries(STATE.answers)
+    .filter(([,a]) => !a.correct)
+    .map(([id,]) => Number(id));
+  
+  // Questions answered wrong that haven't been retried correctly
+  const unresolvedWrong = wrongQIds.filter(id => {
+    const history = STATE.answers[id];
+    return !history.retriedCorrect;
+  });
+
+  const unseen = QUESTIONS.filter(q => !answered.has(q.id));
+  const roll = Math.random();
+
+  // Priority 1: Retry wrong answers
+  if (roll < 0.4 && unresolvedWrong.length > 0) {
+    const qId = unresolvedWrong[Math.floor(Math.random() * unresolvedWrong.length)];
+    return QUESTIONS.find(q => q.id === qId);
+  }
+
+  // Priority 2: Weakest domain/topic
+  if (roll < 0.75) {
+    const weakDomain = getWeakestDomain();
+    const weakTopics = getWeakTopics();
+    let pool;
+    if (weakTopics.length > 0 && Math.random() < 0.6) {
+      // Pick from weak topic
+      const topic = weakTopics[0].topic;
+      pool = unseen.filter(q => classifyQuestion(q).includes(topic));
+    }
+    if (!pool || pool.length === 0) {
+      pool = unseen.filter(q => q.domain === weakDomain);
+    }
+    if (pool.length > 0) {
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+  }
+
+  // Priority 3: Weighted by exam domain weight
+  if (unseen.length > 0) {
+    const weights = unseen.map(q => DOMAINS[q.domain]?.weight || 20);
+    const totalWeight = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * totalWeight;
+    for (let i = 0; i < unseen.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return unseen[i];
+    }
+    return unseen[unseen.length - 1];
+  }
+
+  // Fallback: random from all
+  return QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+}
+
+function getWeakestDomain() {
+  let worst = 1, worstAcc = 1;
+  for (let d = 1; d <= 5; d++) {
+    const stats = STATE.domainStats[d];
+    if (!stats || stats.total === 0) return d; // untested = weak
+    const acc = stats.correct / stats.total;
+    if (acc < worstAcc) { worstAcc = acc; worst = d; }
+  }
+  return worst;
+}
+
+function getWeakTopics() {
+  const topicStats = {};
+  for (const [qId, ans] of Object.entries(STATE.answers)) {
+    const q = QUESTIONS.find(qu => qu.id === Number(qId));
+    if (!q) continue;
+    const topics = classifyQuestion(q);
+    for (const t of topics) {
+      if (!topicStats[t]) topicStats[t] = {correct: 0, wrong: 0, total: 0};
+      topicStats[t].total++;
+      if (ans.correct) topicStats[t].correct++;
+      else topicStats[t].wrong++;
+    }
+  }
+  return Object.entries(topicStats)
+    .filter(([,s]) => s.total >= 2)
+    .map(([topic, s]) => ({topic, accuracy: s.correct / s.total, total: s.total, wrong: s.wrong}))
+    .filter(t => t.accuracy < 0.7)
+    .sort((a, b) => a.accuracy - b.accuracy);
+}
+
+function getDomainQuestion(domain) {
+  const answered = new Set(Object.keys(STATE.answers).map(Number));
+  const pool = QUESTIONS.filter(q => q.domain === domain && !answered.has(q.id));
+  if (pool.length === 0) {
+    const all = QUESTIONS.filter(q => q.domain === domain);
+    return all[Math.floor(Math.random() * all.length)];
+  }
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function getWeaknessQuestion() {
+  const weakTopics = getWeakTopics();
+  const answered = new Set(Object.keys(STATE.answers).map(Number));
+  if (weakTopics.length > 0) {
+    const topic = weakTopics[Math.floor(Math.random() * Math.min(3, weakTopics.length))].topic;
+    const pool = QUESTIONS.filter(q => !answered.has(q.id) && classifyQuestion(q).includes(topic));
+    if (pool.length > 0) return pool[Math.floor(Math.random() * pool.length)];
+  }
+  const weakDomain = getWeakestDomain();
+  return getDomainQuestion(weakDomain);
+}
+
+// ============================================================
+// STUDY NOTES GENERATOR
+// ============================================================
+
+function generateStudyNote(question, wasCorrect) {
+  const topics = classifyQuestion(question);
+  const topicName = topics[0] || 'general';
+  const topicLabel = topicName.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+  const domainName = DOMAINS[question.domain]?.name || 'General';
+  
+  // Build contextual study note
+  const notes = STUDY_NOTES[topicName] || STUDY_NOTES['general'];
+  let noteHtml = `<div class="study-notes">`;
+  noteHtml += `<h4>📝 Study Note: ${topicLabel}</h4>`;
+  noteHtml += `<p>${notes.summary}</p>`;
+  if (notes.keyPoints) {
+    noteHtml += '<ul>';
+    notes.keyPoints.forEach(p => noteHtml += `<li>${p}</li>`);
+    noteHtml += '</ul>';
+  }
+  
+  // Show weakness context if applicable
+  const weakTopics = getWeakTopics();
+  const isWeakTopic = weakTopics.some(w => w.topic === topicName);
+  if (isWeakTopic && !wasCorrect) {
+    const wt = weakTopics.find(w => w.topic === topicName);
+    noteHtml += `<p style="margin-top:var(--space-3);color:var(--color-error);font-weight:500">⚠️ This is one of your weak areas — accuracy at ${Math.round(wt.accuracy*100)}%. You'll see more ${topicLabel} questions to strengthen this area.</p>`;
+  }
+  noteHtml += '</div>';
+  return noteHtml;
+}
+
+const STUDY_NOTES = {
+  risk_assessment: {
+    summary: 'Risk assessment is the foundation of IS audit planning. ISACA Standard 1201 requires risk assessment in every audit engagement.',
+    keyPoints: [
+      'Risk = Likelihood × Impact. Evaluate both inherent and residual risk.',
+      'A risk-based audit approach ensures resources target the highest-risk areas first.',
+      'Risk appetite is set by the board; risk tolerance is the acceptable deviation range.',
+      'Residual risk = risk remaining after controls are applied. Must align with risk appetite.',
+      'The risk register documents identified risks, owners, responses, and status.',
+    ]
+  },
+  audit_planning: {
+    summary: 'Audit planning establishes scope, objectives, and resource allocation. The audit charter defines the authority and responsibility of the audit function.',
+    keyPoints: [
+      'The audit charter must be approved by the board or audit committee — not management.',
+      'Risk assessment is the MOST critical step in planning (ISACA Standard 1201).',
+      'The audit plan should be flexible enough to accommodate changes in the risk environment.',
+      'Prior audit findings are reviewed but should not solely drive the current plan.',
+      'Materiality and significance guide what to include in scope.',
+    ]
+  },
+  audit_evidence: {
+    summary: 'Audit evidence must be sufficient, relevant, and reliable to support findings and conclusions.',
+    keyPoints: [
+      'Evidence obtained directly by the auditor is more reliable than evidence from the auditee.',
+      'Documentary evidence (logs, configs) is stronger than oral representations.',
+      'Corroborative evidence from multiple sources increases reliability.',
+      'Working papers document the audit process, evidence gathered, and conclusions reached.',
+      'Findings must include: condition, criteria, cause, and effect (recommendation).',
+    ]
+  },
+  sampling: {
+    summary: 'Sampling allows auditors to draw conclusions about an entire population by testing a subset.',
+    keyPoints: [
+      'Statistical sampling provides a mathematically measurable confidence level.',
+      'Attribute sampling tests compliance (yes/no) — e.g., was authorization obtained?',
+      'Variable sampling estimates numerical values like dollar amounts.',
+      'Stop-or-go sampling allows early termination when few errors are found.',
+      'Discovery sampling is designed to find at least one instance of a rare event (fraud).',
+      'Larger sample sizes reduce sampling risk but increase cost.',
+    ]
+  },
+  caats: {
+    summary: 'Computer-Assisted Audit Techniques (CAATs) enable efficient analysis of large data populations.',
+    keyPoints: [
+      'CAATs can analyze 100% of transactions rather than relying on samples.',
+      'Common CAATs include generalized audit software (GAS), test data, and embedded audit modules.',
+      'Continuous auditing uses CAATs for real-time monitoring and automated reporting.',
+      'The integrated test facility (ITF) processes test data through live systems.',
+      'Parallel simulation re-processes production data using auditor-controlled logic.',
+    ]
+  },
+  it_governance: {
+    summary: 'IT governance ensures IT investments support business objectives and that risks are managed appropriately.',
+    keyPoints: [
+      'IT governance is the responsibility of the board of directors and senior management.',
+      'Strategic alignment means IT strategy supports and enables the business strategy.',
+      'Value delivery ensures IT delivers promised benefits at optimal cost.',
+      'COBIT provides a comprehensive framework for IT governance and management.',
+      'The IT steering committee provides direction and oversight of IT investments.',
+      'Performance measurement uses balanced scorecards and KPIs to track IT effectiveness.',
+    ]
+  },
+  change_management: {
+    summary: 'Change management controls modifications to production systems to prevent unauthorized changes and disruptions.',
+    keyPoints: [
+      'All changes should be authorized, tested, and approved before production deployment.',
+      'Segregation of duties: developers should NOT have access to production environments.',
+      'Emergency changes must still be documented and approved retroactively.',
+      'A change advisory board (CAB) reviews and prioritizes change requests.',
+      'Configuration management maintains an accurate inventory of IT assets and their relationships.',
+      'Rollback plans are essential — every change must be reversible.',
+    ]
+  },
+  sdlc: {
+    summary: 'The System Development Life Cycle provides a structured framework for building information systems.',
+    keyPoints: [
+      'Phases: feasibility → requirements → design → development → testing → implementation → maintenance.',
+      'User involvement throughout SDLC improves quality and acceptance.',
+      'Agile uses iterative sprints; Waterfall is sequential. Both need controls.',
+      'Testing includes unit, integration, system, UAT, and regression testing.',
+      'The auditor should be involved from the start — not just at implementation.',
+      'Data conversion and migration are critical risks during implementation.',
+    ]
+  },
+  project_management: {
+    summary: 'IT project management ensures projects deliver on time, within budget, and meeting requirements.',
+    keyPoints: [
+      'A project charter formally authorizes the project and names the project manager.',
+      'Scope creep is the uncontrolled expansion of project scope without adjusting resources/timeline.',
+      'Function point analysis estimates software size based on user-facing functionality.',
+      'Critical path analysis identifies the longest sequence of dependent tasks.',
+      'Earned value management compares planned vs. actual progress and cost.',
+    ]
+  },
+  bcdr: {
+    summary: 'Business continuity and disaster recovery ensure the organization can sustain operations during and after disruptions.',
+    keyPoints: [
+      'BIA (Business Impact Analysis) identifies critical processes and acceptable downtime.',
+      'RPO (Recovery Point Objective) = maximum acceptable data loss (time-based).',
+      'RTO (Recovery Time Objective) = maximum acceptable downtime before restoration.',
+      'Hot site: fully equipped, operational within hours. Most expensive.',
+      'Warm site: partially equipped, operational within days. Moderate cost.',
+      'Cold site: empty facility, operational within weeks. Least expensive.',
+      'BCP/DRP must be tested regularly — tabletop, walkthrough, simulation, and full interruption tests.',
+    ]
+  },
+  incident_management: {
+    summary: 'Incident management provides a structured approach to detecting, responding to, and recovering from security incidents.',
+    keyPoints: [
+      'Incident response phases: preparation → identification → containment → eradication → recovery → lessons learned.',
+      'Containment limits damage; eradication removes the root cause.',
+      'Chain of custody must be maintained for forensic evidence.',
+      'Post-incident review identifies improvements to prevent recurrence.',
+      'Incident classification determines severity and escalation path.',
+    ]
+  },
+  access_control: {
+    summary: 'Access control ensures only authorized users can access resources at appropriate levels.',
+    keyPoints: [
+      'Principle of least privilege: grant minimum access necessary for the job function.',
+      'Segregation of duties (SoD) prevents any single person from controlling an entire process.',
+      'Multi-factor authentication combines: something you know + have + are.',
+      'Role-based access control (RBAC) assigns permissions based on job roles, not individuals.',
+      'Access reviews/recertification should be performed periodically by data owners.',
+      'Privileged accounts (admin/root) need extra controls: monitoring, dual approval, time-limited.',
+    ]
+  },
+  network_security: {
+    summary: 'Network security protects the infrastructure that transmits and processes information.',
+    keyPoints: [
+      'Defense in depth: multiple layers of security controls (firewall, IDS/IPS, segmentation).',
+      'Firewall rules should follow "deny all, permit by exception" principle.',
+      'IDS detects suspicious activity; IPS actively blocks it.',
+      'DMZ isolates public-facing servers from the internal network.',
+      'VPN provides encrypted tunnels for remote access.',
+      'Network segmentation limits lateral movement during a breach.',
+    ]
+  },
+  data_classification: {
+    summary: 'Data classification labels data by sensitivity to ensure appropriate protection levels.',
+    keyPoints: [
+      'Data owners (business management) are responsible for classification — not IT.',
+      'Common levels: public, internal, confidential, restricted/highly confidential.',
+      'Data handling procedures must match the classification level.',
+      'DLP (Data Loss Prevention) tools monitor and prevent unauthorized data transfers.',
+      'Data retention policies define how long to keep data and when to securely destroy it.',
+      'Privacy regulations (GDPR, etc.) impose specific requirements on personal data handling.',
+    ]
+  },
+  vulnerability_management: {
+    summary: 'Vulnerability management proactively identifies, assesses, and remediates security weaknesses.',
+    keyPoints: [
+      'Vulnerability scanning identifies known weaknesses; penetration testing actively exploits them.',
+      'Pen tests should be authorized, scoped, and conducted by qualified professionals.',
+      'Patch management is a key control — prioritize patches by risk severity.',
+      'Zero-day vulnerabilities have no available patch; compensating controls are needed.',
+      'Regular scanning + timely patching form the core vulnerability management cycle.',
+    ]
+  },
+  cloud_computing: {
+    summary: 'Cloud computing introduces unique audit and security considerations across shared responsibility models.',
+    keyPoints: [
+      'Shared responsibility: provider secures infrastructure; customer secures their data and access.',
+      'SaaS: provider manages everything. PaaS: customer manages apps/data. IaaS: customer manages OS up.',
+      'Right to audit clauses should be included in cloud contracts.',
+      'SOC 2 reports provide assurance over cloud provider controls.',
+      'Data residency/sovereignty: know where your data is physically stored.',
+      'Vendor lock-in risk: plan for data portability and exit strategy.',
+    ]
+  },
+  compliance: {
+    summary: 'IS auditors must comply with ISACA standards and maintain independence and objectivity.',
+    keyPoints: [
+      'Independence: auditors must be free from conflicts of interest and undue influence.',
+      'Due professional care requires competence and diligence in performing audit work.',
+      'ISACA Standards are mandatory; Guidelines provide guidance; Tools and Techniques are optional.',
+      'Auditors must report suspected irregularities to appropriate management.',
+      'The code of professional ethics requires confidentiality, integrity, and objectivity.',
+    ]
+  },
+  outsourcing: {
+    summary: 'Outsourcing transfers operations but NOT accountability. Management remains responsible.',
+    keyPoints: [
+      'SLAs must define measurable performance criteria, penalties, and right to audit.',
+      'The organization retains ultimate accountability for outsourced operations.',
+      'Third-party risk assessments should be performed before and during the relationship.',
+      'SOC reports (SOC 1, SOC 2) provide independent assurance over vendor controls.',
+      'Subcontracting by the vendor introduces additional risk and should be contractually controlled.',
+      'Exit strategy and data return procedures must be defined upfront.',
+    ]
+  },
+  general: {
+    summary: 'This question covers core CISA concepts that span multiple knowledge areas.',
+    keyPoints: [
+      'CISA exam tip: "MOST important" and "BEST" questions want the highest-level answer.',
+      'Think from a senior auditor/governance perspective, not a technical implementation view.',
+      'When in doubt, risk-based thinking usually leads to the correct answer.',
+      'Understand the difference between compliance testing (controls working?) and substantive testing (data accurate?).',
+    ]
+  }
+};
+
+// ============================================================
+// UI RENDERING
+// ============================================================
+
+function renderDashboard() {
+  const total = Object.keys(STATE.answers).length;
+  const correct = Object.values(STATE.answers).filter(a => a.correct).length;
+  const accuracy = total ? Math.round((correct / total) * 100) : 0;
+  const weakTopics = getWeakTopics();
+  const remaining = QUESTIONS.length - total;
+
+  let html = `
+    <div class="stats-grid animate-in">
+      <div class="stat-card"><div class="label">Questions Attempted</div><div class="value">${total}</div><div class="sub">of ${QUESTIONS.length} total</div>
+        <div class="progress-bar"><div class="fill" style="width:${(total/QUESTIONS.length*100).toFixed(1)}%;background:var(--color-primary)"></div></div>
+      </div>
+      <div class="stat-card"><div class="label">Overall Accuracy</div><div class="value" style="color:${accuracy>=70?'var(--color-success)':accuracy>=50?'var(--color-gold)':'var(--color-error)'}">${accuracy}%</div><div class="sub">${correct} correct / ${total-correct} wrong</div></div>
+      <div class="stat-card"><div class="label">Current Streak</div><div class="value">${STATE.streak}</div><div class="sub">Best: ${STATE.maxStreak}</div></div>
+      <div class="stat-card"><div class="label">Remaining</div><div class="value">${remaining}</div><div class="sub">unseen questions</div></div>
+    </div>`;
+
+  // Domain breakdown
+  html += `<div class="weakness-panel animate-in"><h3>Domain Performance</h3>`;
+  for (let d = 1; d <= 5; d++) {
+    const s = STATE.domainStats[d] || {correct:0, wrong:0, total:0};
+    const acc = s.total ? Math.round(s.correct/s.total*100) : 0;
+    const color = acc >= 70 ? 'var(--color-success)' : acc >= 50 ? 'var(--color-gold)' : s.total ? 'var(--color-error)' : 'var(--color-text-faint)';
+    const dq = QUESTIONS.filter(q=>q.domain===d).length;
+    html += `<div class="weakness-item">
+      <div class="topic">D${d} · ${DOMAINS[d].short} <span style="color:var(--color-text-faint);font-weight:400;font-size:var(--text-xs)">(${s.total}/${dq} attempted)</span></div>
+      <div class="accuracy" style="color:${color}">${s.total ? acc+'%' : '—'}</div>
+      <div class="bar"><div class="progress-bar"><div class="fill" style="width:${acc}%;background:${color}"></div></div></div>
+    </div>`;
+  }
+  html += '</div>';
+
+  // Weak topics
+  if (weakTopics.length > 0) {
+    html += `<div class="weakness-panel animate-in" style="margin-top:var(--space-4)"><h3>🔥 Weak Topics (below 70%)</h3>`;
+    weakTopics.slice(0, 8).forEach(w => {
+      const label = w.topic.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase());
+      const color = w.accuracy < 0.4 ? 'var(--color-error)' : 'var(--color-gold)';
+      html += `<div class="weakness-item">
+        <div class="topic">${label} <span style="color:var(--color-text-faint);font-weight:400;font-size:var(--text-xs)">(${w.total} questions)</span></div>
+        <div class="accuracy" style="color:${color}">${Math.round(w.accuracy*100)}%</div>
+        <div class="bar"><div class="progress-bar"><div class="fill" style="width:${w.accuracy*100}%;background:${color}"></div></div></div>
+      </div>`;
+    });
+    html += `<div style="margin-top:var(--space-4)"><button class="btn btn-primary" onclick="startWeaknessMode()">🔥 Drill Weak Topics Now</button></div></div>`;
+  }
+
+  // Study recommendation
+  html += renderStudyRecommendation();
+
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function renderStudyRecommendation() {
+  const total = Object.keys(STATE.answers).length;
+  if (total < 5) {
+    return `<div class="study-notes animate-in" style="max-width:800px;margin:var(--space-4) auto 0">
+      <h4>🎯 Getting Started</h4>
+      <p>Start with Smart Study mode — it'll learn your strengths and weaknesses as you go. After 10-20 questions, the adaptive engine kicks in and strategically targets your weak areas.</p>
+      <div style="margin-top:var(--space-3)"><button class="btn btn-primary" onclick="startSmartMode()">Start Smart Study →</button></div>
+    </div>`;
+  }
+  
+  const weakDomain = getWeakestDomain();
+  const weakTopics = getWeakTopics();
+  const acc = getOverallAccuracy();
+  let advice = '';
+  
+  if (acc < 50) {
+    advice = `Your overall accuracy is ${acc}%. Focus on understanding the fundamentals of each domain before attempting the mock exam. Smart Study mode will prioritize your weakest areas.`;
+  } else if (acc < 70) {
+    advice = `You're at ${acc}% accuracy. Domain ${weakDomain} (${DOMAINS[weakDomain].short}) needs the most attention. Keep drilling — the CISA passing score is approximately 450/800.`;
+  } else {
+    advice = `Strong performance at ${acc}%! Consider taking a Mock Exam to simulate real conditions. Focus on any remaining weak topics to push toward mastery.`;
+  }
+  
+  return `<div class="study-notes animate-in" style="max-width:800px;margin:var(--space-4) auto 0">
+    <h4>💡 Study Recommendation</h4>
+    <p>${advice}</p>
+    ${weakTopics.length > 0 ? `<p style="margin-top:var(--space-2)">Weakest topic: <strong>${weakTopics[0].topic.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</strong> at ${Math.round(weakTopics[0].accuracy*100)}% accuracy.</p>` : ''}
+  </div>`;
+}
+
+function getOverallAccuracy() {
+  const total = Object.keys(STATE.answers).length;
+  if (!total) return 0;
+  const correct = Object.values(STATE.answers).filter(a => a.correct).length;
+  return Math.round(correct / total * 100);
+}
+
+function renderQuestion(question, context='smart') {
+  if (!question) { renderDashboard(); return; }
+  STATE.currentQuestion = question;
+  const topics = classifyQuestion(question);
+  const weakTopics = getWeakTopics();
+  const isWeak = topics.some(t => weakTopics.some(w => w.topic === t));
+  const isRetry = STATE.answers[question.id] && !STATE.answers[question.id].correct;
+  const answered = Object.keys(STATE.answers).length;
+
+  let contextTag = '';
+  if (isRetry) contextTag = '<span class="tag tag-weak">🔄 Retry</span>';
+  else if (isWeak) contextTag = '<span class="tag tag-weak">⚠️ Weak Area</span>';
+  else if (context === 'smart') contextTag = '<span class="tag tag-strategic">🎯 Strategic</span>';
+
+  const html = `
+    <div class="question-card animate-in" id="qCard">
+      <div class="question-meta">
+        <span class="tag tag-domain">D${question.domain} · ${DOMAINS[question.domain]?.short || ''}</span>
+        ${contextTag}
+        <span class="question-number">#${question.id} of ${QUESTIONS.length}</span>
+        <span class="question-number" style="margin-left:auto">Session: ${answered} attempted</span>
+      </div>
+      <div class="question-text">${escapeHtml(question.question)}</div>
+      <div class="options-list" id="optionsList">
+        ${Object.entries(question.options).map(([letter, text]) => `
+          <button class="option-btn" data-option="${letter}" onclick="selectOption('${letter}')">
+            <span class="letter">${letter}</span>
+            <span>${escapeHtml(text)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="explanationArea"></div>
+    </div>
+    <div class="nav-actions" id="navActions" style="display:none">
+      <button class="btn btn-secondary" onclick="showDashboard()">📊 Dashboard</button>
+      <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Next Question →</button>
+    </div>`;
+  
+  document.getElementById('mainContent').innerHTML = html;
+  STATE._questionStartTime = Date.now();
+}
+
+function selectOption(letter) {
+  const q = STATE.currentQuestion;
+  if (!q) return;
+  const isCorrect = letter === q.correct;
+  const responseTime = Date.now() - (STATE._questionStartTime || Date.now());
+
+  // Record answer
+  const wasRetry = STATE.answers[q.id] && !STATE.answers[q.id].correct;
+  STATE.answers[q.id] = {
+    selected: letter,
+    correct: isCorrect,
+    timestamp: Date.now(),
+    domain: q.domain,
+    responseTime,
+    retriedCorrect: wasRetry && isCorrect,
+  };
+
+  // Update domain stats
+  if (!STATE.domainStats[q.domain]) STATE.domainStats[q.domain] = {correct:0, wrong:0, total:0};
+  STATE.domainStats[q.domain].total++;
+  if (isCorrect) {
+    STATE.domainStats[q.domain].correct++;
+    STATE.sessionCorrect++;
+    STATE.streak++;
+    if (STATE.streak > STATE.maxStreak) STATE.maxStreak = STATE.streak;
+  } else {
+    STATE.domainStats[q.domain].wrong++;
+    STATE.sessionWrong++;
+    STATE.streak = 0;
+  }
+
+  STATE.recentResults.push(isCorrect);
+  if (STATE.recentResults.length > 10) STATE.recentResults.shift();
+
+  // Update UI
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.classList.add('disabled');
+    const opt = btn.dataset.option;
+    if (opt === q.correct) btn.classList.add('correct');
+    if (opt === letter && !isCorrect) btn.classList.add('wrong');
+    if (opt === letter) btn.classList.add('selected');
+  });
+
+  // Show explanation
+  let expHtml = `<div class="explanation-panel">`;
+  expHtml += `<div class="explanation-title">${isCorrect ? '✅ Correct!' : '❌ Incorrect'} — The answer is ${q.correct}</div>`;
+  
+  // Show justifications
+  for (const [opt, text] of Object.entries(q.justification)) {
+    const isCrt = opt === q.correct;
+    expHtml += `<div class="explanation-item ${isCrt ? 'correct-exp' : 'wrong-exp'}">
+      <strong>${opt}.</strong> ${escapeHtml(text)}
+    </div>`;
+  }
+
+  // Generate study note
+  expHtml += generateStudyNote(q, isCorrect);
+  expHtml += '</div>';
+
+  document.getElementById('explanationArea').innerHTML = expHtml;
+  document.getElementById('navActions').style.display = 'flex';
+  
+  updateSidebarStats();
+  updateStreakIndicator();
+  saveState();
+}
+
+function nextQuestion() {
+  let q;
+  if (STATE.currentMode === 'smart') q = getSmartQuestion();
+  else if (STATE.currentMode === 'weakness') q = getWeaknessQuestion();
+  else if (STATE.currentMode === 'domain' && STATE.currentDomain) q = getDomainQuestion(STATE.currentDomain);
+  else if (STATE.currentMode === 'exam') { nextExamQuestion(); return; }
+  else q = getSmartQuestion();
+  renderQuestion(q, STATE.currentMode);
+}
+
+// ============================================================
+// MOCK EXAM
+// ============================================================
+
+function startExam() {
+  STATE.currentMode = 'exam';
+  // Build 150-question exam proportional to domain weights
+  const counts = {1:32, 2:27, 3:18, 4:35, 5:38}; // ~150 total matching weights
+  let examQs = [];
+  const answered = new Set(Object.keys(STATE.answers).map(Number));
+  for (let d = 1; d <= 5; d++) {
+    const pool = QUESTIONS.filter(q => q.domain === d);
+    const shuffled = pool.sort(() => Math.random() - 0.5);
+    examQs.push(...shuffled.slice(0, counts[d]));
+  }
+  STATE.examQuestions = examQs.sort(() => Math.random() - 0.5);
+  STATE.examIndex = 0;
+  STATE.examAnswers = {};
+  STATE.examStartTime = Date.now();
+  nextExamQuestion();
+}
+
+function nextExamQuestion() {
+  if (STATE.examIndex >= STATE.examQuestions.length) {
+    showExamResults();
+    return;
+  }
+  const q = STATE.examQuestions[STATE.examIndex];
+  STATE.examIndex++;
+  
+  const elapsed = Math.floor((Date.now() - STATE.examStartTime) / 1000);
+  const mins = Math.floor(elapsed / 60);
+  const secs = elapsed % 60;
+  
+  const html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto var(--space-4)">
+      <span style="font-size:var(--text-sm);color:var(--color-text-muted)">Question ${STATE.examIndex} of ${STATE.examQuestions.length}</span>
+      <span style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--color-text-muted)">⏱ ${mins}:${secs.toString().padStart(2,'0')}</span>
+    </div>
+    <div class="progress-bar" style="max-width:800px;margin:0 auto var(--space-4)">
+      <div class="fill" style="width:${(STATE.examIndex/STATE.examQuestions.length*100)}%;background:var(--color-primary)"></div>
+    </div>`;
+  
+  document.getElementById('mainContent').innerHTML = html;
+  // Append question card after the progress bar
+  const qHtml = document.createElement('div');
+  qHtml.innerHTML = `
+    <div class="question-card animate-in" id="qCard">
+      <div class="question-meta">
+        <span class="tag tag-domain">D${q.domain} · ${DOMAINS[q.domain]?.short || ''}</span>
+        <span class="tag tag-difficulty">📝 Mock Exam</span>
+      </div>
+      <div class="question-text">${escapeHtml(q.question)}</div>
+      <div class="options-list" id="optionsList">
+        ${Object.entries(q.options).map(([letter, text]) => `
+          <button class="option-btn" data-option="${letter}" onclick="selectOption('${letter}')">
+            <span class="letter">${letter}</span>
+            <span>${escapeHtml(text)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="explanationArea"></div>
+    </div>
+    <div class="nav-actions" id="navActions" style="display:none">
+      <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Next →</button>
+    </div>`;
+  document.getElementById('mainContent').appendChild(qHtml);
+  STATE.currentQuestion = q;
+  STATE._questionStartTime = Date.now();
+}
+
+function showExamResults() {
+  const total = STATE.examQuestions.length;
+  const correct = Object.values(STATE.answers).filter((a,i) => {
+    const qId = STATE.examQuestions.find(q => STATE.answers[q.id]?.correct);
+    return a.correct;
+  }).length;
+  // Recount from exam questions only
+  let examCorrect = 0;
+  STATE.examQuestions.forEach(q => {
+    if (STATE.answers[q.id]?.correct) examCorrect++;
+  });
+  const pct = Math.round(examCorrect / total * 100);
+  const passed = pct >= 60; // approximate pass rate
+  
+  let html = `<div class="session-summary animate-in">
+    <div style="font-size:3rem;margin-bottom:var(--space-4)">${passed ? '🎉' : '📚'}</div>
+    <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-2)">Mock Exam Complete</h2>
+    <div class="score" style="color:${passed?'var(--color-success)':'var(--color-error)'}">${examCorrect}/${total} (${pct}%)</div>
+    <p style="color:var(--color-text-muted);margin-bottom:var(--space-6)">${passed ? 'You passed! But keep studying to strengthen weak areas.' : 'Keep studying — focus on your weak domains and topics.'}</p>
+    <div style="display:flex;gap:var(--space-3);justify-content:center">
+      <button class="btn btn-primary" onclick="showDashboard()">View Full Analysis</button>
+      <button class="btn btn-secondary" onclick="startSmartMode()">Continue Studying</button>
+    </div>
+  </div>`;
+  
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+// ============================================================
+// MODE SELECTION SCREEN
+// ============================================================
+
+function renderModeSelect() {
+  const weakDomain = getWeakestDomain();
+  const weakTopics = getWeakTopics();
+  const total = Object.keys(STATE.answers).length;
+  const acc = getOverallAccuracy();
+  
+  let recommended = 'smart';
+  if (total > 20 && weakTopics.length > 0 && acc < 65) recommended = 'weakness';
+  if (total > 100 && acc >= 65) recommended = 'exam';
+
+  const html = `
+    <div style="max-width:800px;margin:0 auto">
+      <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-2);text-align:center">Choose Study Mode</h2>
+      <p style="text-align:center;color:var(--color-text-muted);margin-bottom:var(--space-6)">Select how you want to study today</p>
+      <div class="mode-cards">
+        <div class="mode-card ${recommended==='smart'?'recommended':''}" onclick="startSmartMode()">
+          <div class="icon">🎯</div>
+          <h3>Smart Study</h3>
+          <p>Adaptive algorithm selects questions strategically — prioritizes weak areas, retries wrong answers, and covers all domains proportionally.</p>
+          ${recommended==='smart'?'<div class="rec-badge">✦ Recommended for you</div>':''}
+        </div>
+        <div class="mode-card ${recommended==='weakness'?'recommended':''}" onclick="startWeaknessMode()">
+          <div class="icon">🔥</div>
+          <h3>Weakness Drill</h3>
+          <p>Exclusively targets your weakest topics and domains. ${weakTopics.length>0?'Found '+weakTopics.length+' weak topics.':'Complete more questions to identify weak areas.'}</p>
+          ${recommended==='weakness'?'<div class="rec-badge">✦ Recommended — ${weakTopics.length} weak topics found</div>':''}
+        </div>
+        <div class="mode-card ${recommended==='exam'?'recommended':''}" onclick="startExam()">
+          <div class="icon">📝</div>
+          <h3>Mock Exam (150 Q)</h3>
+          <p>Simulates the real CISA exam with 150 questions proportional to domain weights. Timed with full review.</p>
+          ${recommended==='exam'?'<div class="rec-badge">✦ Recommended — you\'re ready!</div>':''}
+        </div>
+      </div>
+    </div>`;
+  
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+// ============================================================
+// NAVIGATION & STATE
+// ============================================================
+
+function startSmartMode() {
+  STATE.currentMode = 'smart';
+  STATE.currentDomain = null;
+  setActiveSidebarBtn('smart');
+  renderQuestion(getSmartQuestion(), 'smart');
+}
+
+function startWeaknessMode() {
+  STATE.currentMode = 'weakness';
+  STATE.currentDomain = null;
+  setActiveSidebarBtn('weakness');
+  renderQuestion(getWeaknessQuestion(), 'weakness');
+}
+
+function showDashboard() {
+  STATE.currentMode = 'review';
+  setActiveSidebarBtn('review');
+  renderDashboard();
+}
+
+function startDomainMode(domain) {
+  STATE.currentMode = 'domain';
+  STATE.currentDomain = domain;
+  setActiveSidebarBtn('d' + domain);
+  renderQuestion(getDomainQuestion(domain), 'domain');
+}
+
+function setActiveSidebarBtn(mode) {
+  document.querySelectorAll('.domain-btn').forEach(b => b.classList.remove('active'));
+  if (mode === 'smart') document.querySelector('[data-mode="smart"]')?.classList.add('active');
+  else if (mode === 'weakness') document.querySelector('[data-mode="weakness"]')?.classList.add('active');
+  else if (mode === 'exam') document.querySelector('[data-mode="exam"]')?.classList.add('active');
+  else if (mode === 'review') document.querySelector('[data-mode="review"]')?.classList.add('active');
+  else if (mode.startsWith('d')) document.querySelector(`[data-domain="${mode.slice(1)}"]`)?.classList.add('active');
+}
+
+function updateSidebarStats() {
+  const total = Object.keys(STATE.answers).length;
+  const correct = Object.values(STATE.answers).filter(a => a.correct).length;
+  document.getElementById('sideAttempted').textContent = total;
+  document.getElementById('sideAccuracy').textContent = total ? Math.round(correct/total*100) + '%' : '—';
+  document.getElementById('sideStreak').textContent = STATE.streak;
+  
+  for (let d = 1; d <= 5; d++) {
+    const s = STATE.domainStats[d];
+    const badge = document.getElementById(`d${d}badge`);
+    if (badge && s && s.total > 0) {
+      const acc = Math.round(s.correct / s.total * 100);
+      badge.textContent = acc + '%';
+      badge.className = 'badge ' + (acc >= 70 ? 'strong' : acc >= 50 ? 'medium' : 'weak');
+    }
+  }
+}
+
+function updateStreakIndicator() {
+  const el = document.getElementById('streakIndicator');
+  if (!el) return;
+  el.innerHTML = STATE.recentResults.slice(-8).map(r => 
+    `<div class="streak-dot ${r ? 'correct' : 'wrong'}"></div>`
+  ).join('');
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============================================================
+// PERSISTENCE (in-memory, with export/import)
+// ============================================================
+
+function saveState() {
+  // Can't use localStorage in sandbox, keep in memory
+  // But we store a snapshot on the window for session persistence
+  window._cisaState = JSON.parse(JSON.stringify(STATE));
+}
+
+function resetProgress() {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  STATE.answers = {};
+  STATE.domainStats = {};
+  STATE.sessionCorrect = 0;
+  STATE.sessionWrong = 0;
+  STATE.streak = 0;
+  STATE.maxStreak = 0;
+  STATE.recentResults = [];
+  STATE.weakTopics = [];
+  updateSidebarStats();
+  updateStreakIndicator();
+  renderModeSelect();
+}
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+
+function initApp() {
+  // Event listeners
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      if (mode === 'smart') startSmartMode();
+      else if (mode === 'weakness') startWeaknessMode();
+      else if (mode === 'exam') startExam();
+      else if (mode === 'review') showDashboard();
+    });
+  });
+  
+  document.querySelectorAll('[data-domain]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      startDomainMode(parseInt(btn.dataset.domain));
+    });
+  });
+  
+  document.getElementById('btnReset').addEventListener('click', resetProgress);
+  
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (['a','b','c','d'].includes(e.key.toLowerCase()) && STATE.currentQuestion) {
+      const letter = e.key.toUpperCase();
+      const btn = document.querySelector(`[data-option="${letter}"]`);
+      if (btn && !btn.classList.contains('disabled')) selectOption(letter);
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn && nextBtn.offsetParent !== null) { e.preventDefault(); nextQuestion(); }
+    }
+  });
+
+  // Theme toggle
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  toggle.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    toggle.innerHTML = theme === 'dark'
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+
+  updateSidebarStats();
+  renderModeSelect();
+}
+
+// Load questions from embedded data or external JSON
+async function loadQuestions() {
+  try {
+    const resp = await fetch('./cisa_question_bank.json');
+    if (resp.ok) {
+      QUESTIONS = await resp.json();
+    }
+  } catch(e) {
+    console.log('Fetch failed, using embedded data');
+  }
+  
+  if (QUESTIONS.length === 0) {
+    document.getElementById('loading').innerHTML = `
+      <h2>⚠️ Question Bank Not Found</h2>
+      <p style="max-width:400px;text-align:center">Place <code>cisa_question_bank.json</code> in the same folder as this HTML file, then reload.</p>
+      <button class="btn btn-primary" style="margin-top:var(--space-4)" onclick="location.reload()">Retry</button>`;
+    return;
+  }
+  
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('app').style.display = 'grid';
+  initApp();
+}
+
+loadQuestions();
+</script>
+</body>
+</html>
