@@ -1,0 +1,1577 @@
+[
+  {
+    "id": 1001,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 1,
+    "section": "hk_compliance",
+    "question": "A Hong Kong SFC-licensed Type 1 internet broker currently relies on SMS one-time passwords (OTPs) for client web-portal login and mobile device binding. Under SFC Circular 26EC35 (SFO/IS/021/2026) issued on 9 July 2026, what MUST the broker implement by 8 July 2027?",
+    "options": {
+      "A": "Phishing-resistant authentication such as FIDO2/WebAuthn passkeys or robustly bound devices, ceasing OTP use for client login and device binding.",
+      "B": "Mandatory client migration to hardware smart-card readers with an implementation deadline extended to 31 December 2028.",
+      "C": "Phishing-resistant authentication only for high-value withdrawal requests exceeding HK$500,000, keeping OTP for routine logins.",
+      "D": "Dual-channel SMS plus email OTP delivery for client login, while retaining existing password-only device binding."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Circular 26EC35 requires internet brokers and licensed VATPs to retire OTPs for client login and device binding and adopt phishing-resistant authentication (e.g., passkeys or bound devices) no later than 8 July 2027.",
+      "B": "The circular permits software or platform passkeys and bound devices (not solely smart-card readers), and the firm deadline is 8 July 2027—with large brokers expected to act immediately.",
+      "C": "The mandate starts at account access itself—client login and device binding—regardless of transaction value or session risk tier.",
+      "D": "Both SMS OTP and email OTP are explicitly excluded as phishing-resistant solutions under Circular 26EC35, because either can be intercepted or relayed in real time."
+    }
+  },
+  {
+    "id": 1002,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 2,
+    "section": "hk_compliance",
+    "question": "During a gap assessment against SFC Circular 26EC35, the IT team proposes replacing SMS OTPs with time-based one-time passwords (TOTPs) generated in a mobile authenticator app for client web login. How should the compliance reviewer evaluate this proposal?",
+    "options": {
+      "A": "It does not meet the circular's phishing-resistant standard because TOTP codes can still be entered on a fake site and relayed in real time.",
+      "B": "It is acceptable permanently for Type 1 brokers because only licensed virtual asset trading platforms must deploy passkeys.",
+      "C": "It is fully compliant because TOTP codes are generated offline on the client's phone and eliminate SIM-swap risk.",
+      "D": "It is compliant as long as the TOTP step shrinks from 30 seconds to 15 seconds for all retail clients."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Circular 26EC35 targets OTP as a class for client login and device binding; TOTP codes lack cryptographic origin binding and remain vulnerable to adversary-in-the-middle phishing proxies.",
+      "B": "Circular 26EC35 applies equally to internet brokers (Types 1, 2, 3, and in-scope Type 9 fund distribution) and SFC-licensed VASPs/VATPs.",
+      "C": "Eliminating SMS interception does not prevent phishing: a client fooled by a spoofed domain can still type the live TOTP code for an attacker to replay immediately.",
+      "D": "Shortening the code validity window does not defeat automated real-time phishing proxies, which forward credentials within milliseconds."
+    }
+  },
+  {
+    "id": 1003,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 3,
+    "section": "hk_compliance",
+    "question": "A high-net-worth client asks an SFC-licensed virtual asset trading platform (VATP) to register a fifth passkey and a fourth bound mobile device on the same trading account. What is the expected control under SFC Circular 26EC35?",
+    "options": {
+      "A": "Remove the client's oldest existing passkey automatically without notifying the client to keep the count at three.",
+      "B": "Reject the request unconditionally because the SFC prohibits any exception above three registered devices or passkeys.",
+      "C": "Enforce a general cap of three passkeys and/or three bound devices, and approve additional registrations only after an adequate assessment.",
+      "D": "Automatically approve unlimited passkeys because passkeys use public-key cryptography and cannot be phished."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Silently revoking credentials violates client-notification expectations; passkey creation or revocation must trigger prompt multi-channel notifications.",
+      "B": "The cap is a general expectation rather than an absolute ban; firms may approve more than three only after completing and documenting an adequate risk assessment.",
+      "C": "Circular 26EC35 reiterates the general limit of three passkeys and/or three bound devices per internet trading account, permitting exceptions only after adequate assessment.",
+      "D": "Even with phishing-resistant credentials, binding excessive devices or passkeys expands the account-takeover, sharing, and credential-management attack surface."
+    }
+  },
+  {
+    "id": 1004,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 4,
+    "section": "hk_compliance",
+    "question": "After rolling out FIDO2 passkeys for client logins, a licensed brokerage discovers that an attacker bypassed passkeys by calling the helpdesk and completing a knowledge-based password reset plus SMS OTP to bind a new device. Which principle did the broker fail to uphold?",
+    "options": {
+      "A": "Securing out-of-band account recovery and new device binding to at least equivalent phishing-resistant assurance so fallback paths do not become the weakest link.",
+      "B": "Storing clients' biometric templates on the broker's central authentication server for phone verification.",
+      "C": "Disabling multi-channel notifications during passkey enrollment to avoid confusing retail clients.",
+      "D": "Requiring every client to rebind all previously bound legacy devices during the transition period."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Passkey login is undermined if recovery or device binding relies on weak SMS OTP or static knowledge questions; Circular 26EC35 explicitly covers device binding and robust verification.",
+      "B": "FIDO2/WebAuthn biometrics stay on the user's device; centralizing biometric data creates severe PDPO privacy and breach exposure without solving helpdesk spoofing.",
+      "C": "Prompt notifications on passkey creation, revocation, and new device binding are mandatory detective controls to let clients spot unauthorized takeovers quickly.",
+      "D": "Circular 26EC35 specifically clarifies that existing clients do not need to rebind devices that are already bound."
+    }
+  },
+  {
+    "id": 1005,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 5,
+    "section": "hk_compliance",
+    "question": "A day-trading client asks an SFC-licensed internet broker to disable the web platform's automatic session timeout so the terminal remains logged in all week. Under SFC Circular 26EC35 and referenced SFC cybersecurity FAQs, how must the broker respond?",
+    "options": {
+      "A": "Allow unlimited idle sessions provided the client initially authenticated using a hardware FIDO2 security key.",
+      "B": "Allow the client to disable session timeout permanently after signing a liability waiver.",
+      "C": "Extend the idle timeout to 24 hours by default for all clients who hold a margin account.",
+      "D": "Refuse to disable session timeout and enforce an idle limit (e.g., within 30 minutes), allowing longer timeouts only if justified by trading needs with close monitoring."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Initial phishing-resistant authentication does not mitigate post-authentication session hijacking, unattended terminals, or malware cookie theft.",
+      "B": "Client waivers cannot override SFC regulatory controls prohibiting disabled session timeouts on internet trading platforms.",
+      "C": "Blanket 24-hour timeouts breach the baseline 30-minute expectation; any exception requires prior assessment, trading justification, and close ongoing monitoring.",
+      "D": "Circular 26EC35 reiterates that firms must not allow clients to disable session timeout and should cap idle timeout (e.g., 30 minutes) unless justified with close login/logout and trading monitoring."
+    }
+  },
+  {
+    "id": 1006,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 6,
+    "section": "hk_compliance",
+    "question": "An analyst reviewing login telemetry at a licensed internet broker notices that one device ID was bound to six unrelated client accounts within 20 minutes and one account logged in from Hong Kong and London 10 minutes apart. Under Circular 26EC35, what control gap would be MOST critical if these events went unflagged?",
+    "options": {
+      "A": "Failure to rotate the firm's TLS server certificate every 24 hours.",
+      "B": "Failure to block all overseas IP addresses permanently for Hong Kong resident clients.",
+      "C": "Insufficient login and device-binding logging and timely surveillance for device-ID reuse, unusual binding locations, and impossible travel.",
+      "D": "Failure to print paper trading statements daily for accounts accessing the mobile app."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Daily certificate rotation does not detect impossible travel or a single attacker device binding multiple compromised client accounts.",
+      "B": "Legitimate clients travel and trade internationally; the requirement is risk-based detection, monitoring, and verification rather than blanket geo-blocking.",
+      "C": "Circular 26EC35 Section (B) requires capturing device IDs in login/device-binding logs and timely review to detect multi-account device binding, unusual locations, and rapid multi-location logins.",
+      "D": "Paper statements are far too slow to detect or halt real-time credential stuffing, account takeovers, or mule-device binding."
+    }
+  },
+  {
+    "id": 1007,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 7,
+    "section": "hk_compliance",
+    "question": "A client's brokerage account experiences a new device binding followed immediately by the creation of a second passkey and three rapid orders in an illiquid small-cap stock. What combined preventive-and-detective response BEST aligns with SFC Circular 26EC35?",
+    "options": {
+      "A": "Allow trades to settle automatically first and notify the client only if the trade loses more than 20%.",
+      "B": "Send prompt multi-channel alerts for the new binding and passkey event, trigger red-flag transaction monitoring, verify directly with the client, and suspend access if unauthorized.",
+      "C": "Send an alert solely inside the newly bound trading app session, assuming the legitimate client is viewing it.",
+      "D": "Batch the notifications into the monthly e-statement so the client receives a single consolidated summary."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Monitoring must detect suspicious activity promptly before large-scale losses occur, regardless of whether an unauthorized trade shows a gain or loss.",
+      "B": "Circular 26EC35 requires prompt multi-channel notifications, predefined red-flag monitoring (e.g., illiquid small-cap spikes right after new device binding), client verification, and suspension where appropriate.",
+      "C": "In-app alerts on the attacker's newly bound device can be suppressed or dismissed by the attacker; multiple independent channels (email, SMS, push) are expected.",
+      "D": "Monthly alerts fail to give clients timely warning to halt ongoing unauthorized trades and violate the prompt-notification expectation."
+    }
+  },
+  {
+    "id": 1008,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 8,
+    "section": "hk_compliance",
+    "question": "Following a large-scale phishing campaign that drained multiple client accounts, an SFC-licensed broker argues that client losses should fall solely on clients who clicked the spoofed SMS link. Under Circular 26EC35, who is ultimately accountable for implementing adequate controls—and what is the SFC's stated stance on losses?",
+    "options": {
+      "A": "Only the third-party SMS gateway vendor is accountable because the firm outsourced notification delivery.",
+      "B": "The firm has no liability provided its Terms and Conditions include a broad client-indemnity clause.",
+      "C": "The Chief Compliance Officer alone holds sole personal accountability, relieving the MIC-IT and MIC-OMO.",
+      "D": "The MIC of Overall Management and Oversight (OMO) and MIC of IT are ultimately responsible, and the SFC will hold the firm accountable for client losses if controls failed to prevent, detect, and stop large-scale unauthorized transactions."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Outsourcing never transfers regulatory accountability; senior management and the licensed corporation remain responsible under SFC rules.",
+      "B": "Contractual disclaimers do not extinguish regulatory obligations under paragraph 4.3 of the Code of Conduct or paragraph 11.10 of the VATP Guidelines.",
+      "C": "Circular 26EC35 expressly assigns ultimate oversight responsibility to senior management, specifically highlighting the MIC-OMO and MIC-IT.",
+      "D": "Circular 26EC35 names the MIC-OMO and MIC-IT as ultimately responsible and warns that under Code of Conduct para 4.3 (and VATP Guidelines para 11.10), firms failing to implement adequate measures will be held accountable for client losses."
+    }
+  },
+  {
+    "id": 1009,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 9,
+    "section": "hk_compliance",
+    "question": "In March 2027, a mid-sized SFC-licensed broker realizes its legacy white-label trading vendor cannot deliver WebAuthn passkey support before 8 July 2027. What action should the broker take FIRST according to Circular 26EC35?",
+    "options": {
+      "A": "Treat the vendor's internal roadmap memo as a valid regulatory extension without contacting the SFC.",
+      "B": "Immediately notify its SFC case officer-in-charge while maintaining heightened suspicious-activity monitoring during the remaining transition period.",
+      "C": "Disable client login completely on 9 July 2027 without prior client communication or SFC notice.",
+      "D": "Quietly continue using SMS OTP past 8 July 2027 until the vendor's next scheduled annual release."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Only engagement with the SFC can address implementation delays; a vendor memo carries no regulatory standing.",
+      "B": "Circular 26EC35 directs any broker or VASP anticipating difficulty meeting the 12-month deadline to immediately notify its case officer-in-charge and operate enhanced monitoring while OTP remains active.",
+      "C": "Unplanned service shutdown harms clients and market integrity; proactive engagement with the case officer-in-charge and transition planning are required.",
+      "D": "Waiting silently past a fixed regulatory deadline breaches SFC supervisory expectations and exposes the firm and MICs to enforcement action."
+    }
+  },
+  {
+    "id": 1010,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 10,
+    "section": "hk_compliance",
+    "question": "Which entity among the following is directly IN SCOPE of SFC Circular 26EC35's 8 July 2027 phishing-resistant authentication mandate for client login and device binding?",
+    "options": {
+      "A": "A Type 9 SFC-licensed asset manager distributing its managed funds to clients through an internet-based trading facility.",
+      "B": "An unlicensed retail e-commerce marketplace operating solely in Hong Kong with no regulated financial activity.",
+      "C": "A Hong Kong licensed money service operator (MSO) providing physical cash currency exchange in Tsim Sha Tsui.",
+      "D": "A software SaaS vendor that sells HR payroll tools to Hong Kong SMEs without holding any SFC licence."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Footnote 1 of Circular 26EC35 defines internet brokers to include Types 1, 2, 3, and Type 9 licensed corporations to the extent they distribute managed funds via internet-based trading facilities, alongside licensed VASPs/VATPs.",
+      "B": "Non-financial e-commerce merchants are outside the SFC's jurisdiction, though HKCERT recommends phishing-resistant MFA as good practice.",
+      "C": "MSOs are regulated by Hong Kong Customs and Excise Department under AMLO, not by the SFC under Circular 26EC35.",
+      "D": "The circular binds SFC-licensed internet brokers and SFC-licensed virtual asset trading platform operators, not general SaaS vendors."
+    }
+  },
+  {
+    "id": 1011,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 11,
+    "section": "hk_compliance",
+    "question": "A Hong Kong clinic collects patients' HKID numbers and medical histories for appointment booking via a web form, then later decides to share their emails with a sister skincare brand for promotional offers without fresh consent. Which PDPO (Cap. 486) Data Protection Principle (DPP) is MOST directly breached by the secondary marketing use?",
+    "options": {
+      "A": "DPP5 (Openness of policies and practices), because privacy notices must always be posted in at least three languages.",
+      "B": "DPP2(1) (Accuracy), because skincare brands are unrelated to inaccurate HKID checksum validation.",
+      "C": "DPP3 (Use of personal data), alongside direct marketing restrictions requiring specific informed consent prior to using or transferring data for marketing.",
+      "D": "DPP6 (Access to and correction of personal data), because patients were denied copies of their medical files."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "DPP5 requires policies and practices to be generally available; it does not specifically bar unauthorized secondary use or marketing transfers, and there is no three-language mandate.",
+      "B": "DPP2(1) addresses taking practicable steps to ensure accuracy of personal data, not purpose limitation or marketing consent.",
+      "C": "DPP3 prohibits using personal data for a new purpose unrelated to the original purpose of collection without the data subject's prescribed consent; Part 6A also strictly governs direct marketing transfers.",
+      "D": "DPP6 governs data access requests (40-day statutory clock) and correction requests, not unauthorized secondary marketing use."
+    }
+  },
+  {
+    "id": 1012,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 12,
+    "section": "hk_compliance",
+    "question": "A Hong Kong retailer keeps scanned HKID cards and full transaction records of one-time cash customers indefinitely in an unarchived database 'in case of future analytics.' Under current PDPO DPP2(2) and the December 2026 PDPO reform proposal, how does the obligation shift?",
+    "options": {
+      "A": "From data-user accountability to exempting anonymized and raw historical datasets from any retention review.",
+      "B": "From voluntary retention to an absolute prohibition on storing any personal data in cloud environments.",
+      "C": "From a mandatory 10-year retention requirement for all customer data to a strict 30-day universal deletion rule.",
+      "D": "From a general duty not to keep data longer than necessary (DPP2(2)) to a mandatory personal data retention period policy specifying maximum retention periods or criteria, disclosed at or before collection."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Raw historical customer records remain personal data and become a compliance liability unless retention is justified and documented.",
+      "B": "Cloud storage remains lawful subject to DPP4 security, retention policies, and processor oversight/direct regulation.",
+      "C": "Neither current PDPO nor the reform imposes a single universal period; retention schedules must reflect data purpose and applicable legal requirements (e.g., AML, tax).",
+      "D": "The 16/21 December 2026 CMAB/PCPD LegCo paper proposes converting DPP2(2)'s general necessity duty into a mandatory retention period policy disclosed at or before collection, binding both data users and processors."
+    }
+  },
+  {
+    "id": 1013,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 13,
+    "section": "hk_compliance",
+    "question": "A Hong Kong resident submits a formal Data Access Request (DAR) under PDPO DPP6 requesting copies of their personal data held by an employer. Within what statutory timeframe must the data user normally comply (or notify reasons for refusal), and which DPP covers keeping that data secure prior to release?",
+    "options": {
+      "A": "Within 48 hours under DPP4, mirroring the proposed mandatory breach notification deadline.",
+      "B": "Within 40 calendar days under DPP6 (s.19), while DPP4 governs taking all practicable steps to safeguard personal data against unauthorized access or loss.",
+      "C": "Within 7 business days under DPP1, while DPP3 governs physical and technical cybersecurity controls.",
+      "D": "Within 90 calendar days under DPP5, while DPP2 governs encryption of personal data at rest."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "The proposed 48-hour clock applies to mandatory data breach notifications in the December 2026 reform proposal, not routine DAR responses.",
+      "B": "Section 19 of the PDPO sets a 40-day statutory deadline for complying with a DAR under DPP6, and DPP4 obligates data users to apply security safeguards proportional to sensitivity and potential harm.",
+      "C": "DPP1 covers collection, DPP3 covers use; the statutory DAR response period is 40 days, not 7 business days.",
+      "D": "DPP5 covers openness of privacy policies and DPP2 covers accuracy and retention; neither sets a 90-day DAR deadline."
+    }
+  },
+  {
+    "id": 1014,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 14,
+    "section": "hk_compliance",
+    "question": "Under the December 2026 PDPO reform proposal submitted by the CMAB and PCPD to the LegCo Panel on Constitutional Affairs (21 December 2026), what is the proposed mandatory data breach notification deadline—and how does it compare with EU GDPR?",
+    "options": {
+      "A": "Within 48 hours of becoming aware of a notifiable breach (risk-based threshold), which is tighter than GDPR's 72-hour supervisory notification deadline.",
+      "B": "Mandatory notification remains optional for private-sector firms unless more than one million records are exposed.",
+      "C": "Within 72 hours to the PCPD only, matching GDPR identically with no individual notification requirement.",
+      "D": "Within 14 calendar days after completing full forensic attribution of the threat actor."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "The December 2026 Proposal recommends mandatory notification to the PCPD and affected individuals within 48 hours of becoming aware of a breach meeting the risk threshold—24 hours shorter than GDPR's 72-hour window.",
+      "B": "The proposal moves away from voluntary notification toward a risk-based threshold (similar to real risk of significant harm), not a one-million-record floor.",
+      "C": "The HK proposal sets a 48-hour deadline and covers notifying both the Privacy Commissioner and affected data subjects.",
+      "D": "Waiting 14 days for complete forensic certainty would miss the proposed 48-hour clock; 14 days is instead the written-report deadline under Cap. 653 PCICSO."
+    }
+  },
+  {
+    "id": 1015,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 15,
+    "section": "hk_compliance",
+    "question": "A Hong Kong fintech with HK$200 million in annual Hong Kong turnover uses an outsourced cloud IT provider (data processor). Under the December 2026 PDPO reform directions, which statement ACCURATELY captures the proposed change to processor liability and administrative fines?",
+    "options": {
+      "A": "Maximum administrative fines are fixed at HK$50,000 flat regardless of company revenue or harm severity.",
+      "B": "Data processors remain completely immune from PCPD investigation, and fines are capped at 4% of global turnover.",
+      "C": "Data processors would face direct statutory obligations and PCPD enforcement, and administrative fines could reach 10% of annual local turnover (up to HK$20 million for HK$200M turnover), or HK$8M max for turnover ≤ HK$80M.",
+      "D": "Direct processor regulation removes all oversight responsibility from the hiring data user."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "The proposed turnover-based model scales dramatically above legacy criminal fines, reaching HK$8M or 10% of local turnover.",
+      "B": "That describes the current indirect PDPO model mixed with GDPR's 4% global cap; Hong Kong's proposal directly regulates processors and uses a 10% local-turnover cap.",
+      "C": "The Proposal introduces direct statutory obligations for data processors alongside administrative fines capped at HK$8M (if annual Hong Kong turnover is ≤ HK$80M) or 10% of annual Hong Kong turnover (above HK$80M).",
+      "D": "Accountability runs in parallel—data users retain oversight duties and must still include breach-notification clauses in processor contracts."
+    }
+  },
+  {
+    "id": 1016,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 16,
+    "section": "hk_compliance",
+    "question": "A Hong Kong digital lender deploys an AI scoring engine that automatically rejects loan applicants using device IDs, geolocation pings, and IP addresses—without storing applicant names. How does the December 2026 PDPO reform proposal address BOTH the identifiers and the automated rejection?",
+    "options": {
+      "A": "Automated credit rejections are permitted with zero disclosure as long as a manager clicks 'confirm all' on 500 cases per minute.",
+      "B": "Automated decision-making safeguards apply exclusively to generative LLMs, exempting traditional rules-based credit models.",
+      "C": "It clarifies that IP addresses, geolocation, and device IDs relating to identifiable individuals are personal data, and requires pre-collection transparency, a prior PIA, and the right not to be subject solely to automated decisions with legal or similarly significant effects.",
+      "D": "Removing names and HKID numbers permanently anonymizes the dataset, placing both the data and AI scoring outside the PDPO."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Nominal rubber-stamp sign-off does not satisfy meaningful human oversight; reviewers need information, competence, and authority to override decisions.",
+      "B": "The safeguard turns on the legal or similarly significant effect on the individual, encompassing rules-based scoring as well as generative AI.",
+      "C": "The reform expressly brings cookies, IP addresses, geolocation, and device identifiers inside the personal data definition and introduces transparency, prior privacy impact assessment, and meaningful human-review safeguards for automated decision-making.",
+      "D": "The Proposal clarifies that pseudonymised data or records without direct names remain personal data if individuals are directly or indirectly identifiable."
+    }
+  },
+  {
+    "id": 1017,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 17,
+    "section": "hk_compliance",
+    "question": "Following the PCPD's Agentic AI privacy guidance, a Hong Kong insurer builds an autonomous AI agent capable of reading customer emails, querying the CRM API, and updating policy records across multiple steps. Which control design BEST mitigates the amplified privacy and security risks of agentic AI?",
+    "options": {
+      "A": "Rely solely on a sentence in the system prompt instructing the agent 'never leak personal data.'",
+      "B": "Disable logging of tool calls and prompts to minimize database storage costs.",
+      "C": "Enforce least-privilege scoped API permissions, require human authorization before high-impact record writes or external data transfers, maintain immutable action audit trails, and provide a kill-switch.",
+      "D": "Grant the agent broad read/write admin credentials to all CRM tables so it can resolve tickets faster without retries."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Natural-language system prompts are non-deterministic and easily bypassed by indirect prompt injection; deterministic access and approval gates are essential.",
+      "B": "Without prompt, reasoning, and tool-invocation logs, the firm cannot investigate breaches, audit DPP compliance, or prove authorization.",
+      "C": "PCPD's Agentic AI guidance emphasizes that autonomous planning and tool-calling amplify PDPO risks; controls must include bounded access, human-in-the-loop approval for material actions, full logging, and intervention mechanisms.",
+      "D": "Unrestricted tool privileges turn a single prompt-injection or hallucination event into a mass personal-data breach or unauthorized modification."
+    }
+  },
+  {
+    "id": 1018,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 18,
+    "section": "hk_compliance",
+    "question": "A designated Critical Infrastructure Operator (CIO) in Hong Kong becomes aware at 09:00 on Tuesday that a ransomware attack has disrupted its Critical Computer System (CCS), forcing activation of its BCP/DRP. Under Cap. 653 (Protection of Critical Infrastructures (Computer Systems) Ordinance), what are the statutory notification deadlines to the Commissioner (OCCICS)?",
+    "options": {
+      "A": "Initial report within 72 hours aligned with EU GDPR, with no written follow-up report unless data was exfiltrated.",
+      "B": "Initial report within 12 hours (by 21:00 Tuesday) because core function disruption/BCP activation makes it a serious incident, followed by a written report within 14 days.",
+      "C": "Initial report within 1 hour of the first anomalous SIEM alert, even before confirming an incident occurred.",
+      "D": "Initial report within 48 hours for all incidents and a final written summary within 90 days."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Cap. 653 is independent of GDPR timelines and mandates written reporting within 14 days of becoming aware of a notifiable incident.",
+      "B": "Under Cap. 653, serious computer-system security incidents (including BCP/DRP activation or core disruption) must be notified within 12 hours of becoming aware, other notifiable incidents within 48 hours, and a written report within 14 days.",
+      "C": "Cap. 653 sets 12-hour/48-hour clocks starting once the CIO has a reasonable degree of certainty ('becomes aware'), not 1 hour from unverified telemetry.",
+      "D": "48 hours applies only to non-serious notifiable incidents; serious incidents carry the tighter 12-hour clock, and written reports are due within 14 days."
+    }
+  },
+  {
+    "id": 1019,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 19,
+    "section": "hk_compliance",
+    "question": "A designated CIO under Cap. 653 moves a core scheduling application to an external hyperscale cloud provider outside Hong Kong. The CIO argues the system is exempt from Cap. 653 because the servers are not owned by the CIO. Which statement is CORRECT under Cap. 653 s.13(1) and the OCCICS Code of Practice?",
+    "options": {
+      "A": "External SaaS or cloud workloads are automatically excluded from Cap. 653 because only on-premises Hong Kong racks qualify.",
+      "B": "A regulating authority may still designate the cloud system as a CCS if accessible from Hong Kong and essential to core function; the CIO remains directly accountable and must flow down security, audit, and exit obligations contractually.",
+      "C": "As long as the cloud provider publishes a marketing brochure mentioning encryption, no shared-responsibility matrix is needed.",
+      "D": "Cap. 653 shifts all statutory fines directly onto the cloud provider, releasing the CIO from contractual oversight."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Section 13(1) expressly allows designating essential systems not directly controlled by the CIO when accessible in or from Hong Kong.",
+      "B": "Cap. 653 regulates CIOs directly (not suppliers directly), permits designating essential externally controlled systems accessible in/from HK under s.13(1), and requires contractual supply-chain flow-down (CoP s.6.2.25 & Annex H).",
+      "C": "The Code of Practice explicitly requires defining shared security responsibilities, monitoring/audit rights, confidentiality, and sensitive-data exit terms.",
+      "D": "Cap. 653 places direct statutory obligations and penalties (HK$500k–HK$5M plus daily fines) on the CIO, which must manage vendors contractually."
+    }
+  },
+  {
+    "id": 1020,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 20,
+    "section": "hk_compliance",
+    "question": "Which of the following accurately describes the THREE statutory obligation categories imposed on designated Critical Infrastructure Operators under Hong Kong's Cap. 653 (in force since 1 January 2026)?",
+    "options": {
+      "A": "Public bug-bounty funding, open-source code disclosure, and mandatory hardware localization in Hong Kong.",
+      "B": "Financial capital adequacy, client KYC/CDD verification, and cross-border tax reporting obligations.",
+      "C": "Quarterly external penetration tests only, voluntary breach disclosure, and mandatory cyber-insurance purchase.",
+      "D": "Organizational obligations, preventive obligations, and incident reporting & response obligations (including security drills)."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Cap. 653 does not mandate open-sourcing proprietary code or keeping all hardware physically inside Hong Kong.",
+      "B": "Those belong to banking/AML/CRS regulatory regimes, not to Cap. 653's computer-system security framework.",
+      "C": "Incident reporting and drills under Cap. 653 are mandatory (not voluntary), and the Ordinance does not mandate buying cyber insurance.",
+      "D": "Cap. 653 organizes statutory duties into three categories: Organizational (e.g., HK office, CSS management unit), Preventive (e.g., risk assessments, security plans, supply chain), and Incident Reporting & Response (12h/48h/14d reports, drills)."
+    }
+  },
+  {
+    "id": 1021,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 21,
+    "section": "hk_compliance",
+    "question": "Under the OCCICS Code of Practice for Cap. 653, which of the following events would MOST clearly require a 12-hour 'serious incident' notification?",
+    "options": {
+      "A": "A purely mechanical air-conditioning chiller failure unrelated to any cyber intrusion or unauthorized access.",
+      "B": "A threat actor deploys wiper malware on a designated CCS and threatens to trigger a secondary outage at midnight, disrupting core service levels.",
+      "C": "A routine scheduled firmware upgrade performed inside an approved maintenance window with zero unexpected impact.",
+      "D": "An employee accidentally attaching a non-sensitive lunch menu PDF to an external email without malicious compromise."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "The Code of Practice clarifies that pure technical failures, natural disasters, and mass power outages are not notifiable computer-system security incidents.",
+      "B": "An active cyberattack threatening core function, exceeding MTD, activating BCP/DRP, or involving credible timed threats against a CCS meets the serious-incident threshold requiring notification within 12 hours.",
+      "C": "Planned authorized maintenance is not a security incident, though major system changes carry separate organizational change-notification rules.",
+      "D": "Minor human-error disclosures unrelated to a computer-system security compromise do not meet Cap. 653's 12-hour serious-incident trigger."
+    }
+  },
+  {
+    "id": 1022,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 22,
+    "section": "hk_compliance",
+    "question": "A Hong Kong SME completing a cyber-insurance renewal questionnaire seeks ransomware coverage. The broker explains that insurers reject or heavily surcharge applicants failing the 'immutable backups' gate. Which backup architecture BEST satisfies this underwriting gate?",
+    "options": {
+      "A": "Cloud sync folders (e.g., Drive/OneDrive) with default versioning enabled under the same SSO password as production.",
+      "B": "A weekly unencrypted USB drive left permanently plugged into the main file server overnight.",
+      "C": "Hourly RAID-1 disk mirroring inside the primary production SAN connected to Active Directory Domain Admins.",
+      "D": "3-2-1-1-0 backups with at least one WORM-immutable or air-gapped offline copy protected by separate MFA-gated credentials and regularly test-restored."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Cloud sync alone is not immutable backup; compromised SSO credentials let attackers delete files and shorten retention or empty version histories.",
+      "B": "Online attached USB drives are directly accessible to ransomware, and unencrypted removable media creates severe PDPO DPP4 loss risk.",
+      "C": "RAID mirroring replicates encryption and deletion immediately; shared Domain Admin credentials allow attackers to wipe both primary data and mirrors.",
+      "D": "Underwriters require backups that ransomware cannot encrypt or delete—meaning immutability (WORM/Object Lock) or offline isolation, segregated non-domain admin credentials, and documented restore testing."
+    }
+  },
+  {
+    "id": 1023,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 23,
+    "section": "hk_compliance",
+    "question": "During pre-underwriting readiness for a Hong Kong cyber-insurance policy, an assessor reviews six core underwriting gates. Which combination of identity controls is MOST commonly required to pass the MFA and PAM gates?",
+    "options": {
+      "A": "Phishing-resistant MFA on all remote access, cloud/email admin, and backup consoles, paired with just-in-time Privileged Access Management (PAM), session recording, and zero standing shared admin accounts.",
+      "B": "Biometric screen-lock on laptops combined with hardcoded admin API keys checked into a private code repository.",
+      "C": "Complexity rules requiring 16-character passwords rotated every 30 days, with MFA deferred for senior executives.",
+      "D": "SMS OTP for external VPN users only, while allowing internal IT staff to share a single permanent 'DomainAdmin' password."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Cyber insurers rigorously check universal MFA (especially remote/VPN, email, cloud, backups) and PAM (vaulting, least privilege, JIT elevation, elimination of shared domain admin logins) to stop lateral movement.",
+      "B": "Local device locks do not protect cloud/identity planes, and hardcoded admin credentials violate PAM and secrets-management hygiene.",
+      "C": "Exempting senior executives or board members leaves prime phishing targets exposed; password rotation alone cannot satisfy modern MFA underwriting gates.",
+      "D": "Shared standing admin accounts and unprotected internal/backup consoles fail both PAM and MFA underwriting gates."
+    }
+  },
+  {
+    "id": 1024,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 24,
+    "section": "hk_compliance",
+    "question": "An applicant's Hong Kong cyber-insurance proposal asks about Endpoint Detection and Response (EDR) and vulnerability patching. Which implementation posture MOST credibly passes BOTH gates?",
+    "options": {
+      "A": "EDR/MDR deployed across >95% of endpoints and servers with tamper protection and 24/7 alerting/isolation, plus SLA-tracked patching (e.g., critical KEVs within days) and removal or isolation of EOL systems.",
+      "B": "Annual full-system patch windows paired with quarterly manual spreadsheet reviews of unverified EDR installation counts.",
+      "C": "Signature-based legacy antivirus on employee laptops only, leaving unmonitored Linux servers running end-of-life OS versions.",
+      "D": "Installing EDR solely on the IT department's workstations to keep endpoint licensing costs low."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Underwriters verify near-complete EDR coverage (including servers, not just laptops) capable of isolating hosts, alongside risk-based critical/KEV patch SLAs and documented EOL system remediation.",
+      "B": "Annual patching leaves known exploited vulnerabilities open for months; insurers expect automated telemetry proving active EDR health and rapid critical patching.",
+      "C": "Legacy AV lacks behavioral EDR containment, omitting servers creates blind spots, and unisolated EOL servers are major underwriting red flags.",
+      "D": "Partial EDR deployment fails underwriting warranties; attackers enter via finance, HR, or exposed edge appliances, not just IT workstations."
+    }
+  },
+  {
+    "id": 1025,
+    "domain": 6,
+    "domain_name": "HK SFC 2027, PDPO & Cyber Resilience",
+    "question_num": 25,
+    "section": "hk_compliance",
+    "question": "A Hong Kong consulting firm helps a client close all six cyber-insurance readiness gates—including running an annual tabletop IR exercise mapping insurer breach-coach, SFC, and PCPD reporting clocks. When the client asks the consultant to also place the policy for a commission split, what is the compliant action in Hong Kong?",
+    "options": {
+      "A": "Skip the tabletop IR exercise until after a real ransomware incident occurs, treating written policy PDFs as sufficient evidence.",
+      "B": "Submit the underwriting proposal form directly in the consultant's name as the client's appointed broker of record.",
+      "C": "Collect a referral commission split from the insurer discreetly while advising the client to mark 'Yes' on incomplete MFA controls to lock in a cheaper quote.",
+      "D": "Charge a standalone consulting fee for readiness preparation only and refer policy placement to an Insurance Authority (IA)-licensed broker, while ensuring the client answers the proposal form accurately."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Unrehearsed IR plans fail under 12h/48h regulatory clocks and often fail the insurer's tabletop/IR readiness gate at underwriting.",
+      "B": "Only an IA-licensed insurance intermediary may act as broker of record and advise on specific insurance contract placement.",
+      "C": "Accepting placement commissions without an IA licence is unlawful intermediation, and misrepresenting control status voids cyber-insurance claims when a breach hits.",
+      "D": "Under Hong Kong's Insurance Ordinance (Cap. 41), unlicensed consultants must not carry on regulated insurance intermediation or take placement commissions; also, inaccurate answers on proposal forms risk voiding coverage for material non-disclosure."
+    }
+  },
+  {
+    "id": 1026,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 1,
+    "section": "hk_compliance",
+    "question": "Under Clause 4 (Context of the organization) of ISO/IEC 42001:2023, what MUST an organization determine specifically for its AI Management System (AIMS) before finalizing the scope?",
+    "options": {
+      "A": "The complete list of 93 ISO/IEC 27001:2022 Annex A controls pasted verbatim into the AI scope statement.",
+      "B": "Internal/external issues, interested parties and their requirements, and the organization's specific role(s) in the AI ecosystem (e.g., AI provider, developer, producer, customer, or partner).",
+      "C": "Only the cloud GPU vendor's pricing schedule and the company's annual software licensing budget.",
+      "D": "A permanent commitment never to adopt any third-party foundation model throughout the certification cycle."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "ISO/IEC 27001's 93 controls cover information security; ISO/IEC 42001 has its own 38 AI-specific Annex A controls tailored to AI roles and risks.",
+      "B": "ISO/IEC 42001 Clause 4.1 explicitly requires determining the organization's role(s) in relation to AI systems, because obligations and applicable Annex A controls differ markedly between providers and users/customers.",
+      "C": "Cost budgeting does not fulfill Clause 4's requirement to analyze external/internal context, interested parties, and AI value-chain roles.",
+      "D": "Organizations may legitimately act as AI customers using third-party models; Clause 4 requires defining that role, not banning third-party AI."
+    }
+  },
+  {
+    "id": 1027,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 2,
+    "section": "hk_compliance",
+    "question": "During an ISO/IEC 42001:2023 readiness review, the Head of Engineering drafts and approves the AI Policy entirely inside Slack without executive review, stating 'this is a technical engineering standard.' Which clause is NOT satisfied?",
+    "options": {
+      "A": "Clause 8.4 (AI system impact assessment), because Slack channels inherently require biometric login.",
+      "B": "Clause 10 (Improvement), because Slack messages cannot be exported as JSON logs.",
+      "C": "Annex A.7 (Data for AI systems), because chat messages lack training-data lineage tags.",
+      "D": "Clause 5 (Leadership), which requires top management to establish the AI policy, demonstrate commitment, align it with strategic direction, and assign AIMS roles and authorities."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Clause 8.4 governs conducting AI impact assessments; executive policy approval is a Clause 5 leadership requirement.",
+      "B": "While Slack lacks formal document control (Clause 7.5), the primary failure here is absent top-management ownership under Clause 5.",
+      "C": "Data provenance applies to AI training/evaluation datasets; drafting an AI policy without executive sponsorship violates Clause 5.",
+      "D": "Under Clause 5.1–5.3, top management—not an isolated engineering team—must demonstrate leadership, approve the AI policy, ensure integration with business processes, and assign clear accountability."
+    }
+  },
+  {
+    "id": 1028,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 3,
+    "section": "hk_compliance",
+    "question": "When completing the Statement of Applicability (SoA) under ISO/IEC 42001:2023 Clause 6.1.3, how should an organization treat the 38 reference controls listed in Annex A?",
+    "options": {
+      "A": "Exclude all Annex A controls relating to data provenance and testing simply because the firm only uses a third-party SaaS AI API.",
+      "B": "Skip Annex A entirely because Clause 6.1.3 treats ISO/IEC 42001 Annex A as purely optional marketing text.",
+      "C": "Mark all 38 controls as 'Implemented' on day one without linking them to risk assessments or implementation evidence.",
+      "D": "Compare risk-treatment controls against Annex A to confirm nothing necessary is omitted, then document each control's inclusion or exclusion with explicit justification in the SoA."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Exclusions must be rigorously justified against role and risk; even AI customers still have data-input, intended-use, and supplier-oversight risks.",
+      "B": "Annex A is normative under ISO/IEC 42001:2023 and must be compared against determined risk-treatment controls to build the SoA.",
+      "C": "An SoA claiming unsupported implementation causes immediate major nonconformities during Stage 2 certification audits.",
+      "D": "No Annex A control is automatically mandatory in isolation; Clause 6.1.3 requires checking risk treatment against all 38 controls (A.2–A.10) and justifying every inclusion and exclusion in the SoA."
+    }
+  },
+  {
+    "id": 1029,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 4,
+    "section": "hk_compliance",
+    "question": "A fintech uses an AI model to triage customer fraud disputes and decide temporary account freezes. Under ISO/IEC 42001:2023 Clause 6.1.4 (AI system impact assessment — AIIA), what differentiates an AIIA from a conventional IT security risk assessment?",
+    "options": {
+      "A": "An AIIA needs to be conducted only once after the system has been retired from production.",
+      "B": "An AIIA focuses exclusively on measuring GPU latency, token throughput, and cloud hosting uptime SLAs.",
+      "C": "An AIIA replaces all financial, legal, and cybersecurity risk assessments across the entire enterprise.",
+      "D": "An AIIA evaluates foreseeable adverse consequences for individuals, groups of individuals, and society—not just confidentiality, integrity, and availability risks to the organization itself."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Clause 6.1.4 and Clause 8.4 require performing AIIAs before deployment and updating them at planned intervals or upon significant changes.",
+      "B": "Performance telemetry is operational monitoring, not an assessment of societal, group, or individual impacts.",
+      "C": "An AIIA complements—rather than replaces—ISO 42001 AI risk assessments (6.1.2) and ISO 27001 information security risk assessments.",
+      "D": "ISO/IEC 42001 uniquely requires assessing impacts on individuals, groups, and society (e.g., wrongful denial of funds, bias, fundamental rights) alongside organizational risk assessments."
+    }
+  },
+  {
+    "id": 1030,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 5,
+    "section": "hk_compliance",
+    "question": "An AI governance committee sets its Clause 6.2 AI objective as: 'Be the most ethical and innovative AI company in Asia.' Why would an ISO/IEC 42001 internal auditor raise a finding against this objective?",
+    "options": {
+      "A": "It is not measurable, lacks defined monitoring, resources, responsible owners, completion timeframes, and evaluation methods required by Clause 6.2.",
+      "B": "AI objectives must be expressed strictly as quarterly revenue-growth percentages approved by external investors.",
+      "C": "The objective should have been kept confidential from employees so competitors cannot copy the wording.",
+      "D": "ISO/IEC 42001 forbids mentioning ethics or innovation inside any management-system documentation."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Clause 6.2 demands AI objectives that are measurable (if practicable), monitored, communicated, updated, and supported by planning detailing what, who, resources, deadlines, and evaluation metrics.",
+      "B": "Objectives should align with responsible AI policy and risk management—not solely financial sales quotas.",
+      "C": "Clause 6.2 explicitly requires AI objectives to be communicated to relevant staff and documented.",
+      "D": "High-level principles like ethics belong in the AI Policy (Clause 5.2), but objectives under Clause 6.2 must translate into concrete, measurable targets."
+    }
+  },
+  {
+    "id": 1031,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 6,
+    "section": "hk_compliance",
+    "question": "Under ISO/IEC 42001:2023 Clause 7 (Support), which evidence BEST demonstrates competence (Clause 7.2) and awareness (Clause 7.3) for staff operating a production LLM underwriting assistant?",
+    "options": {
+      "A": "Outsourced vendor marketing claims stating their LLM is 'enterprise-ready and safe for everyone.'",
+      "B": "Role-based training records, verified assessment of AI-risk/limitation competence, CVs or certifications where needed, and evidence that staff know how to escalate anomalous outputs.",
+      "C": "Sending a one-time mass email titled 'AI is important' with no tracking, role differentiation, or verification.",
+      "D": "Assuming every software engineer holding a computer science degree is automatically competent in AI bias, privacy, and governance."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Vendor marketing does not substitute for internal workforce competence or user awareness of intended use and escalation duties.",
+      "B": "Clause 7.2 requires determining necessary competence and retaining documented evidence (education, training, experience), while Clause 7.3 ensures awareness of the AI policy, contribution, and nonconformity implications.",
+      "C": "Passive broadcast emails fail to verify comprehension, role-specific competence, or retained documented evidence under Clauses 7.2–7.3.",
+      "D": "General CS credentials do not verify competence in AI-specific risks such as fairness, hallucination limits, or regulatory oversight."
+    }
+  },
+  {
+    "id": 1032,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 7,
+    "section": "hk_compliance",
+    "question": "An enterprise originally validated its AI resume-screening tool solely on English software-engineering roles. Six months later, HR starts using the same tool to screen Mandarin-language healthcare applicants without notifying AI governance. Which Clause 8 (Operation) requirement has been violated?",
+    "options": {
+      "A": "No clause is violated because ISO/IEC 42001 approval attaches permanently to the software binary regardless of use case.",
+      "B": "Operational change control under Clauses 8.1–8.4—material changes to intended use require controlled review, updated AI risk assessment (8.2), and re-execution of the AI impact assessment (8.4).",
+      "C": "Annex A.6.2.8 only, meaning it is fine as long as chat logs are backed up overnight.",
+      "D": "Clause 9.3, because the board must personally interview every job applicant rejected by software."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "AI risk and impact assessments are always bound to intended use, context, and affected populations—never a permanent blanket stamp.",
+      "B": "Expanding an AI system to a new language and protected/high-stakes domain alters performance, bias, and fairness profiles; Clause 8 requires managing planned changes and re-running risk and impact assessments.",
+      "C": "Retaining logs does not cure deploying an unvalidated model outside its approved language and domain scope.",
+      "D": "Clause 9.3 addresses periodic management review by top management, not case-by-case hiring interviews."
+    }
+  },
+  {
+    "id": 1033,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 8,
+    "section": "hk_compliance",
+    "question": "A company preparing for ISO/IEC 42001 certification has its sole AI Product Lead perform the internal audit (Clause 9.2) on the very AI chatbot they designed and manage. What is the audit issue?",
+    "options": {
+      "A": "Internal audits are optional under ISO/IEC 42001 whenever the organization holds an ISO/IEC 27001 certificate.",
+      "B": "Lack of auditor objectivity and impartiality—Clause 9.2 requires internal auditors not to audit their own work.",
+      "C": "It is acceptable provided the Product Lead finishes the internal audit in under two hours.",
+      "D": "No issue exists because the AI Product Lead knows the model architecture better than anyone else."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "ISO/IEC 27001 internal audits do not cover AI-specific AIMS clauses, Annex A controls, or AIIAs; a dedicated or integrated AIMS internal audit is mandatory.",
+      "B": "Clause 9.2 demands an impartial internal audit program covering conformity and effectiveness; self-auditing one's own AI system destroys objectivity and causes a Stage 2 nonconformity.",
+      "C": "Audit duration cannot remedy a fundamental independence and conflict-of-interest breach.",
+      "D": "Technical familiarity helps as a subject-matter interviewee, but ISO management system standards prohibit auditing one's own work."
+    }
+  },
+  {
+    "id": 1034,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 9,
+    "section": "hk_compliance",
+    "question": "During monitoring, an AI customer-support bot repeatedly gives outdated refund terms after a policy update. Support staff manually edit the final chat replies without investigating why the knowledge base stayed stale. Under Clause 10.2 (Nonconformity and corrective action), what is missing?",
+    "options": {
+      "A": "Replacing the LLM vendor immediately without documenting the incident or reviewing the knowledge-base pipeline.",
+      "B": "Waiting until the next external surveillance audit in 12 months before acknowledging the refund errors.",
+      "C": "Root-cause analysis, systemic corrective action to eliminate the cause (e.g., broken document-ingestion/approval workflow), and verifying effectiveness so the nonconformity does not recur.",
+      "D": "Deleting the erroneous chat transcripts to keep customer-satisfaction metrics above 95%."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Switching models will not fix a stale policy-ingestion process; Clause 10.2 requires diagnosing the actual root cause first.",
+      "B": "Known nonconformities must be reacted to promptly upon detection, controlled, corrected, and addressed via root-cause action.",
+      "C": "Clause 10.2 distinguishes immediate correction (fixing the single reply) from corrective action (determining root cause, checking for similar issues elsewhere, updating controls, and verifying effectiveness).",
+      "D": "Destroying nonconformity evidence violates Clause 10.2 documentation duties and hides systemic control failures."
+    }
+  },
+  {
+    "id": 1035,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 10,
+    "section": "hk_compliance",
+    "question": "An ISO/IEC 42001 project manager asks why Annex B is numbered B.2 through B.10 just like Annex A (A.2 through A.10). What is the ACCURATE distinction between Annex A and Annex B?",
+    "options": {
+      "A": "Annex A is normative and provides the 38 reference control objectives and controls used in the SoA; Annex B is informative implementation guidance mirroring the same structure.",
+      "B": "Annex A applies only to AI developers, whereas Annex B applies exclusively to government regulators.",
+      "C": "Annex A contains ISO/IEC 27001's 93 security controls copied directly, while Annex B contains the 38 AI controls.",
+      "D": "Annex B replaces Annex A for organizations seeking certification after ISO/IEC 42001's first year."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Annex A sets out the 38 reference controls (A.2–A.10) against which Clause 6.1.3 checks risk treatment, whereas Annex B (B.2–B.10) supplies practical guidance on how to implement each control.",
+      "B": "Both annexes cover the full AIMS control taxonomy across AI lifecycle roles; they differ in normative vs. implementation-guidance status.",
+      "C": "ISO/IEC 42001's Annex A contains 38 AI-specific controls, completely distinct from ISO/IEC 27001:2022's 93 information security controls.",
+      "D": "Annex A remains the normative control reference throughout the standard's lifecycle; Annex B does not supersede it."
+    }
+  },
+  {
+    "id": 1036,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 11,
+    "section": "hk_compliance",
+    "question": "Under ISO/IEC 42001 Annex A.2 (Policies related to AI) and A.3 (Internal organization), which control mechanism directly empowers employees to surface unethical, unsafe, or noncompliant AI uses safely without retaliation?",
+    "options": {
+      "A": "Banning engineers from discussing model failure modes outside quarterly board slides.",
+      "B": "Outsourcing the internal whistleblowing policy strictly to the public-relations marketing agency.",
+      "C": "Establishing a defined, confidential process for reporting concerns about the organization's role or impact across the AI system lifecycle (A.3.3).",
+      "D": "Requiring every employee to route AI safety complaints exclusively through their direct line manager with no anonymous option."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Chilling internal transparency prevents early detection of safety defects, bias, and compliance gaps.",
+      "B": "Governance reporting channels require independence, protection, and escalation to responsible AI oversight roles—not PR management.",
+      "C": "Control A.3.3 requires a clear concern-reporting mechanism enabling employees and relevant parties to report potential adverse AI impacts or misuse throughout the lifecycle.",
+      "D": "If concerns involve a manager's own product KPIs, restricting reporting to the direct chain suppresses escalation and violates A.3.3 best practice."
+    }
+  },
+  {
+    "id": 1037,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 12,
+    "section": "hk_compliance",
+    "question": "A regional bank discovers during an internal audit that business units operate 14 separate AI models and SaaS copilots, only 4 of which appear in the IT team's spreadsheet. Which ISO/IEC 42001 Annex A domain is MOST directly undermined by this incomplete inventory?",
+    "options": {
+      "A": "A.4 (Resources for AI systems), which requires documenting AI system resources—including data, tooling, compute, and human resources—to govern them properly.",
+      "B": "Annex D (Use across domains), because banks are prohibited from keeping spreadsheets.",
+      "C": "A.10 (Third-party relationships), meaning the bank may delete its internal inventory completely.",
+      "D": "A.2 (Policies related to AI), because the bank's AI policy PDF exceeded 10 pages."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Without a complete inventory of AI systems and their underlying data, tooling, compute, and human resources (A.4.2–A.4.5), risk assessments, AIIAs, and lifecycle controls cannot be applied reliably.",
+      "B": "Annex D provides informative domain-context examples and does not prohibit tracking inventories in structured spreadsheets or GRC platforms.",
+      "C": "Third-party oversight depends on knowing which systems and vendors exist first; it never removes internal resource-documentation requirements.",
+      "D": "Policy length is unrelated to undocumented AI assets; A.4 governs documenting AI resources and system inventories."
+    }
+  },
+  {
+    "id": 1038,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 13,
+    "section": "hk_compliance",
+    "question": "Which Annex A control objective in ISO/IEC 42001:2023 specifically establishes requirements for documenting the impact-assessment process, assessing impacts on individuals/groups/society, and documenting those results?",
+    "options": {
+      "A": "A.7 (Data for AI systems).",
+      "B": "A.5 (Assessing impacts of AI systems).",
+      "C": "A.9 (Use of AI systems).",
+      "D": "A.3 (Internal organization)."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "A.7 covers data acquisition, quality, provenance, and preparation for AI systems—not the AIIA methodology itself.",
+      "B": "Objective A.5 covers establishing the AIIA process (A.5.2), assessing impacts on individuals/groups/societies (A.5.3–A.5.5), and maintaining documented AIIA records.",
+      "C": "A.9 addresses responsible-use processes, objectives for responsible use, and intended use of AI systems.",
+      "D": "A.3 addresses roles, responsibilities, and concern reporting rather than AI system impact assessment methodology."
+    }
+  },
+  {
+    "id": 1039,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 14,
+    "section": "hk_compliance",
+    "question": "Under ISO/IEC 42001 Annex A.6 (AI system life cycle), an organization deploys a custom predictive model into production without defining quantitative acceptance thresholds or maintaining event logs. What are the TWO primary control failures?",
+    "options": {
+      "A": "Failure to publish model weights as open source (A.8) and failure to prohibit human review (A.9).",
+      "B": "Lack of an AI policy logo (A.2) and absence of a dedicated physical server cage (A.4).",
+      "C": "Omitting customer satisfaction surveys (Clause 9.1) and ignoring office recycling targets (Clause 4.1).",
+      "D": "Lack of defined verification and validation measures/acceptance criteria (A.6.2.4) and missing AI system event-logging controls (A.6.2.8)."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "A.8 does not compel publishing proprietary weights, and A.9 supports—not prohibits—human oversight.",
+      "B": "Visual branding is not a lifecycle control, and physical cages are ISO 27001 controls—not A.6 validation and logging controls.",
+      "C": "Those items do not address missing pre-deployment validation gates or production event logging under A.6.",
+      "D": "A.6 requires establishing verification/validation criteria before deployment (A.6.2.4) and maintaining appropriate event logs (A.6.2.8) supporting auditability, monitoring, and incident investigation."
+    }
+  },
+  {
+    "id": 1040,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 15,
+    "section": "hk_compliance",
+    "question": "A healthcare startup scrapes publicly accessible forum posts to fine-tune a diagnostic triage model without checking usage terms, data provenance, or demographic skew. Which ISO/IEC 42001 Annex A domain is MOST directly violated?",
+    "options": {
+      "A": "A.8 (Information for interested parties), solely because the startup lacks a LinkedIn company page.",
+      "B": "A.7 (Data for AI systems), covering data acquisition permissions/provenance, data quality, representativeness, and preparation documentation.",
+      "C": "A.3 (Internal organization), because startups cannot train AI models until they exceed 50 employees.",
+      "D": "A.10 (Customer relationships), because patients already consented implicitly by posting on a public forum."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Social media presence is unrelated to unlawful or biased training-data scraping under A.7.",
+      "B": "A.7 governs how AI data is acquired, sourced (provenance), assessed for quality and bias/representativeness, and prepared—'publicly visible' does not equal lawful, unbiased, or licensed training data.",
+      "C": "ISO/IEC 42001 scales to organizations of any size; there is no 50-employee threshold.",
+      "D": "Public availability does not waive privacy laws, copyright, licensing terms, or A.7 provenance and bias-assessment duties."
+    }
+  },
+  {
+    "id": 1041,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 16,
+    "section": "hk_compliance",
+    "question": "A B2B HR tech vendor embeds a generative AI assistant that drafts candidate rejection notes. Under ISO/IEC 42001 Annex A.8 (Information for interested parties of AI systems), what MUST the vendor provide to deploying customers and affected users?",
+    "options": {
+      "A": "The proprietary source code and complete raw training dataset of the upstream foundation model.",
+      "B": "A blanket guarantee claiming zero hallucinations and 100% immunity from regulatory scrutiny.",
+      "C": "A marketing video alone with no written documentation on failure modes or human-review expectations.",
+      "D": "Clear documentation of the AI system's intended purpose, known limitations, operating requirements, transparency disclosures that AI is involved, and channels for reporting adverse impacts or incidents."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "A.8 requires clear functional, limitation, and governance disclosures—not disclosing trade-secret weights or copyrighted upstream datasets.",
+      "B": "Overstating reliability violates A.8 transparency and misleads customers about inherent AI limitations.",
+      "C": "Promotional videos omit the technical/governance details customers need to operate the AI system responsibly.",
+      "D": "A.8 ensures interested parties receive transparent disclosures, user documentation (capabilities, limitations, intended use), external reporting paths, and incident-communication processes."
+    }
+  },
+  {
+    "id": 1042,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 17,
+    "section": "hk_compliance",
+    "question": "An e-commerce company deploys an AI chatbot restricted by Annex A.9 (Use of AI systems) to product FAQs only. Support managers later ask it to dispense personalized legal and tax advice without retraining or approval. What control principle is violated?",
+    "options": {
+      "A": "Operating the AI system outside its defined intended use and responsible-use boundaries without reassessment, validation, or appropriate human oversight.",
+      "B": "Violation of A.7 solely because legal questions contain longer English words than product FAQs.",
+      "C": "Violation of ISO/IEC 17021-1 impartiality because the chatbot answered customer questions directly.",
+      "D": "No violation because generative LLMs are general-purpose and inherently authorized for all regulated professions."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "A.9 mandates defining and enforcing processes for responsible use and intended purpose; repurposing a FAQ bot into legal/tax advice breaks scope boundaries and introduces unassessed harm.",
+      "B": "Token length is not the governance breach; unauthorized expansion beyond intended use violates A.9 (and triggers Clause 8.4/A.5 reassessment).",
+      "C": "ISO/IEC 17021-1 governs accredited certification bodies, not internal customer-support chatbots.",
+      "D": "General-purpose capability does not equal validated fitness or regulatory authorization for legal or tax advice."
+    }
+  },
+  {
+    "id": 1043,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 18,
+    "section": "hk_compliance",
+    "question": "Under ISO/IEC 42001 Annex A.10 (Third-party and customer relationships), a company integrates a third-party computer-vision SDK for retail queue analytics. What is the BEST contractual and governance practice?",
+    "options": {
+      "A": "Assume the vendor automatically inherits 100% of regulatory and ethical liability so the retailer needs zero oversight.",
+      "B": "Require the vendor to waive confidentiality of all other customers' data so the retailer can inspect competing deployments.",
+      "C": "Clearly allocate AIMS responsibilities across the vendor and customer, verify supplier alignment with AI governance expectations (data handling, updates, notices, incident reporting), and record ongoing oversight.",
+      "D": "Skip documenting the SDK in the AIMS because it was purchased as a compiled library rather than built in-house."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Accountability for how a retailer deploys AI in its stores cannot be fully outsourced; A.10 requires explicit allocation and supplier monitoring.",
+      "B": "Cross-customer disclosure would breach confidentiality and privacy; assurance relies on contracts, documentation, SOC/ISO reports, and scoped audit rights.",
+      "C": "A.10 focuses on allocating responsibilities across AI suppliers, partners, and customers so no governance gap opens between outsourced model changes and the deploying organization's obligations.",
+      "D": "Acquired, embedded, and third-party AI components are explicitly in scope of A.4, A.10, and lifecycle governance."
+    }
+  },
+  {
+    "id": 1044,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 19,
+    "section": "hk_compliance",
+    "question": "A Hong Kong professional services firm connects confidential client audit working papers to an external commercial LLM API. Which contractual and technical control BEST protects third-party model data boundaries?",
+    "options": {
+      "A": "Disabling TLS encryption on outbound API calls so the network proxy can inspect raw JSON faster.",
+      "B": "Pasting raw client HKID numbers into prompts after adding the phrase 'please forget this after replying.'",
+      "C": "Contractual zero-data-retention / no-training-on-client-data guarantees, approved data-residency region, sub-processor/DPA review, API logging without sensitive payloads, and client-confidentiality alignment.",
+      "D": "Using employees' personal consumer chatbot accounts because individual chats are labeled 'private' in the sidebar."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Removing transport encryption exposes confidential client papers in transit to interception and violates baseline security standards.",
+      "B": "Conversational instructions do not override provider logging, retention pipelines, or backend training policies.",
+      "C": "Enterprise LLM boundaries depend on written API no-training/retention terms, regional hosting review (cross-border compliance), sub-processor control, and strict minimization of confidential data sent in prompts.",
+      "D": "Consumer accounts often permit training or human review, lack enterprise DPAs, bypass audit logging, and create severe confidentiality/PDPO breaches."
+    }
+  },
+  {
+    "id": 1045,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 20,
+    "section": "hk_compliance",
+    "question": "An internal enterprise assistant uses Retrieval-Augmented Generation (RAG) over a shared vector database containing HR payroll sheets, legal contracts, and public FAQs. During testing, a junior intern retrieves an executive's salary note by crafting an indirect question. What is the root control flaw?",
+    "options": {
+      "A": "Missing document- and chunk-level access-control (RBAC/ACL) enforcement at retrieval time, allowing the vector database to bypass source-system permissions.",
+      "B": "The LLM's temperature parameter was set to 0.7 instead of 0.0.",
+      "C": "Vector embeddings are mathematically irreversible, so exposing retrieved text chunks poses no privacy issue.",
+      "D": "The company forgot to watermark the intern's laptop screen with an 'AI Assistant' sticker."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "In RAG architectures, embedding documents into a shared index without preserving and enforcing per-user source ACLs causes cross-role data leakage even if the underlying LLM itself has no training leakage.",
+      "B": "Temperature affects wording randomness, not authorization enforcement; deterministic output would still disclose unauthorized retrieved chunks.",
+      "C": "RAG retrieves and passes plaintext source chunks to the LLM context window—leakage happens directly through retrieved text regardless of embedding invertibility.",
+      "D": "Physical stickers cannot stop unauthorized server-side vector retrieval."
+    }
+  },
+  {
+    "id": 1046,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 21,
+    "section": "hk_compliance",
+    "question": "A compliance team uses an AI tool that flags suspicious onboarding applications, and a single analyst approves 99.6% of the AI's recommendations within 2 seconds per case. From an ISO/IEC 42001 and governance perspective, which risk is MOST evident?",
+    "options": {
+      "A": "Automation bias and 'rubber-stamping'—human oversight is nominal rather than meaningful because the reviewer lacks adequate time, context, challenge cues, or independent verification.",
+      "B": "Perfect human-AI calibration proving the model requires zero ongoing drift or bias testing.",
+      "C": "Over-reliance on manual paper workflows slowing down digital onboarding throughput.",
+      "D": "Violation of FIDO2 passkey device-binding limits."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Meaningful human oversight requires calibrated confidence/rationale context, workload capacity, competence, authority to override, and periodic QA sampling of human-AI agreement rates.",
+      "B": "A 99.6% approval rate at 2 seconds per file strongly signals blind deference (automation bias), not validated model perfection.",
+      "C": "The issue is insufficient substantive review, not excessive manual delay.",
+      "D": "Decision-review speed and automation bias are human-oversight failures, unrelated to client passkey caps."
+    }
+  },
+  {
+    "id": 1047,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 22,
+    "section": "hk_compliance",
+    "question": "An ISO/IEC 42001 governance lead wants to uncover 'shadow AI' usage—including employees connecting unapproved browser extensions, MCP tool servers, or embedded SaaS copilots to corporate data. Which approach is MOST effective?",
+    "options": {
+      "A": "Block only one well-known chatbot domain while allowing unrestricted OAuth API connections to third-party plugins.",
+      "B": "Survey department heads once every three years asking 'Does anyone use AI?'",
+      "C": "Issue a total company-wide ban on mentioning AI in meetings while keeping zero technical visibility or approved tools.",
+      "D": "Combine DNS/proxy/CASB/OAuth-consent telemetry and vendor SaaS feature reviews with a non-punitive AI intake process and sanctioned enterprise alternatives."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Shadow AI spreads rapidly via OAuth tokens, embedded CRM/HR features, IDE extensions, and newer APIs—not a single web URL.",
+      "B": "Infrequent self-attestation misses rapid SaaS embedded copilots, ad-hoc plugins, and informal worker experimentation.",
+      "C": "Punitive bans without safe alternatives drive employees onto personal phones and unmonitored networks, amplifying risk.",
+      "D": "Detecting shadow AI requires technical visibility (egress, OAuth grants, endpoint extensions, SaaS updates) paired with a fast, low-friction approved alternative so staff stop routing around IT."
+    }
+  },
+  {
+    "id": 1048,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 23,
+    "section": "hk_compliance",
+    "question": "An organization already certified to ISO/IEC 27001:2022 plans to implement ISO/IEC 42001:2023. What is the MOST efficient integration strategy leveraging the ISO Harmonized Structure (Annex SL)?",
+    "options": {
+      "A": "Reuse the ISO/IEC 27001 SoA unchanged and simply relabel 'Information Security' to 'AI' with find-and-replace.",
+      "B": "Keep two completely siloed committees, two document repositories, and contradictory corrective-action procedures.",
+      "C": "Integrate shared management-system Clauses 4–10 (document control, internal audit program, management review, corrective action) into one IMS while keeping distinct AI vs. InfoSec risk criteria and separate Annex A mappings/SoAs.",
+      "D": "Retire ISO/IEC 27001 immediately because ISO/IEC 42001 fully absorbs all network, physical, and cryptographic controls."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "An InfoSec SoA omits AI-specific requirements such as AIIAs (A.5), data provenance/bias (A.7), intended use (A.9), and AI lifecycle checks (A.6).",
+      "B": "Deliberate siloing discards the core efficiency benefit of Annex SL / Harmonized Structure alignment.",
+      "C": "Both standards share the Harmonized Structure (Clauses 4–10), avoiding duplicate governance overhead while preserving the unique technical focus of 93 ISO 27001 controls versus 38 ISO 42001 AI controls and AIIAs.",
+      "D": "ISO/IEC 42001 does not replace ISO/IEC 27001; it governs AI-specific risks and relies on foundational information security controls."
+    }
+  },
+  {
+    "id": 1049,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 24,
+    "section": "hk_compliance",
+    "question": "An independent consultancy helps a Hong Kong SaaS company write its ISO/IEC 42001 AI policy, build its SoA, conduct its AIIA, and run its readiness gap assessment. The client asks the consultancy to also issue the accredited ISO/IEC 42001 certificate afterward. Under ISO/IEC 17021-1 impartiality rules, what MUST happen?",
+    "options": {
+      "A": "The client may skip using an accredited CB entirely and self-label the consultant's gap-assessment memo as an 'accredited ISO/IEC 42001 certificate.'",
+      "B": "The consultancy MUST decline to act as the accredited certification body (CB); an independent accredited CB must perform the Stage 1/Stage 2 certification audit and certificate decision.",
+      "C": "The consultancy may guarantee certification success upfront in its advisory engagement letter to close the sale.",
+      "D": "The consultancy may issue the accredited certificate as long as a different consultant inside the same legal entity signs the PDF."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Gap-assessment memos are advisory outputs, never accredited third-party management system certificates.",
+      "B": "ISO/IEC 17021-1 strictly bars a certification body from certifying a management system for which it provided consultancy or internal audits (avoiding self-review and impartiality threats); advisory and CB roles must be completely separated.",
+      "C": "Accredited CBs must never guarantee certification, and consultants must never imply they control an independent CB's certification decision.",
+      "D": "Separation inside the same legal entity (or related body providing consultancy) does not eliminate the ISO/IEC 17021-1 organizational impartiality conflict."
+    }
+  },
+  {
+    "id": 1050,
+    "domain": 7,
+    "domain_name": "ISO/IEC 42001 & AI Governance",
+    "question_num": 25,
+    "section": "hk_compliance",
+    "question": "A corporate group operates both an ISO advisory consultancy and a separate accredited certification body (CB). Under ISO/IEC 17021-1 and a strict ConflictFirewall, which practice is REQUIRED to protect impartiality?",
+    "options": {
+      "A": "Bundle advisory and accredited certification on one discounted invoice promising 'guaranteed pass in 30 days.'",
+      "B": "Let the advisory partner sit on the CB's certification-decision committee as a non-voting observer for their own clients.",
+      "C": "Prohibit shared client targeting/cross-selling linking consultancy to easier certification, enforce strict prospect-list separation (zero overlap), ban certifying clients who received consultancy from related bodies within the restricted cooling-off period (typically 2 years), and maintain independent CB decision-making.",
+      "D": "Share CRM lead lists so the consultancy pitches failed CB applicants immediately after a Stage 1 nonconformity."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Bundling consultancy with guaranteed certification is a textbook breach of ISO/IEC 17021-1 impartiality and destroys accreditation.",
+      "B": "Even participating in certification decisions for clients advised by oneself or one's firm compromises impartiality.",
+      "C": "ISO/IEC 17021-1 addresses self-review, familiarity, and financial threats—requiring strict firewalls against linking consultancy fees/offers to certification outcomes and enforcing the two-year restriction on certifying entities receiving related-body consultancy or internal audits.",
+      "D": "Routing failed CB audit clients directly to a related consultancy creates severe financial and familiarity conflicts of interest."
+    }
+  },
+  {
+    "id": 1051,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 1,
+    "section": "hk_compliance",
+    "question": "A newly appointed AML Officer wants to apply identical intensive Enhanced Due Diligence (EDD) to every single Hong Kong domestic SME account regardless of sector, geography, or product—and automatically exit all cross-border clients. How does this align with FATF Recommendation 1 (Risk-Based Approach)?",
+    "options": {
+      "A": "It replaces the statutory requirement to screen clients against UN sanctions lists.",
+      "B": "It is the gold standard because FATF forbids applying any tiered or simplified due diligence measures.",
+      "C": "It is compliant as long as the firm skips documenting an enterprise-wide ML/TF risk assessment.",
+      "D": "It misapplies Recommendation 1: the Risk-Based Approach requires assessing actual ML/TF risks and calibrating resources proportionally (EDD for higher risk, CDD/SDD for lower risk) rather than uniform overkill or blanket de-risking."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Sanctions screening is a strict-liability obligation separate from risk-based AML due diligence—even low-risk clients must be screened.",
+      "B": "FATF explicitly allows calibrated measures—including simplified due diligence where proven lower risk exists and enhanced measures where higher risk exists.",
+      "C": "Documenting and updating an institutional ML/TF risk assessment is a core prerequisite of FATF Recommendation 1.",
+      "D": "FATF Rec. 1 directs institutions to identify, assess, and understand ML/TF risks and allocate AML/CTF controls commensurately—neither under-controlling high risks nor wasting controls / blanket de-risking low-risk segments."
+    }
+  },
+  {
+    "id": 1052,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 2,
+    "section": "hk_compliance",
+    "question": "A Hong Kong licensed VASP transfers the equivalent of HK$15,000 in USDC to an overseas VASP operating in a jurisdiction that has not yet enacted Travel Rule legislation (the 'sunrise issue'). Under FATF Recommendation 15/16 and HK AMLO expectations, what should the originating VASP do?",
+    "options": {
+      "A": "Disable all Travel Rule checks permanently whenever the destination country lacks local VA laws.",
+      "B": "Conduct counterparty VASP due diligence, apply risk-based mitigating controls before releasing the transfer (e.g., enhanced KYT, assessing ability to receive data securely), and obtain/retain required originator and beneficiary information.",
+      "C": "Broadcast the customer's full HKID number and passport scan publicly inside the blockchain transaction memo field.",
+      "D": "Split the HK$15,000 transfer into three HK$5,000 transfers automatically to stay beneath the HK$8,000 threshold."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Exempting non-regulated corridors creates the exact regulatory-arbitrage blind spot FATF Rec. 15 seeks to close.",
+      "B": "For cross-border VA transfers ≥ HK$8,000 (HK AMLO) / FATF Rec. 16 threshold, firms cannot ignore the Travel Rule due to the sunrise issue; they must collect/retain required info, vet counterparties, and apply risk-based controls.",
+      "C": "Travel Rule payloads must travel immediately and securely off-chain between VASPs—never exposed on a public ledger, which violates PDPO/privacy.",
+      "D": "Structuring transfers to evade thresholds is itself a serious ML/TF violation and red flag requiring an STR."
+    }
+  },
+  {
+    "id": 1053,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 3,
+    "section": "hk_compliance",
+    "question": "A fraud syndicate deposits illicit cash via multiple money-service agents into prepaid cards, converts funds into USDT, swaps across three blockchains via decentralized bridges, and finally purchases prime commercial property through an offshore holding company. Which sequence CORRECTLY maps the three stages of money laundering?",
+    "options": {
+      "A": "Placement (cash into prepaid cards), Layering (USDT conversion and multi-chain bridge swaps), Integration (commercial property acquisition).",
+      "B": "Structuring (bridge swaps), Tipping-off (cash deposits), Reconciliation (property purchase).",
+      "C": "Layering (cash deposits), Integration (bridge swaps), Placement (property purchase).",
+      "D": "Placement only, because virtual asset bridge swaps do not count as laundering activity."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Placement introduces illicit funds into the financial system; Layering obscures the audit trail via complex conversions/transfers; Integration re-enters funds into the legitimate economy as seemingly clean assets.",
+      "B": "Tipping-off is a separate criminal offence (disclosing an STR/investigation), not one of the three classical money-laundering stages.",
+      "C": "The chronological sequence is reversed; placing illicit cash into financial instruments is always Placement, and buying legitimate assets is Integration.",
+      "D": "Chain-hopping across decentralized bridges to break traceability is a textbook Layering typology."
+    }
+  },
+  {
+    "id": 1054,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 4,
+    "section": "hk_compliance",
+    "question": "Which pair of FATF Recommendations addresses (1) transparency and beneficial ownership of legal persons and legal arrangements, and (2) retaining transaction and CDD records for at least five years?",
+    "options": {
+      "A": "Recommendation 19 (Higher-risk countries) and Recommendation 29 (FIUs).",
+      "B": "Recommendation 6 (Targeted financial sanctions) and Recommendation 13 (Correspondent banking).",
+      "C": "Recommendations 24 & 25 (Beneficial Ownership) and Recommendation 11 (Record Keeping).",
+      "D": "Recommendations 1 & 2 (National coordination) and Recommendation 40 (International cooperation)."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Rec. 19 covers FATF grey/black-list countermeasures and Rec. 29 establishes Financial Intelligence Units like JFIU.",
+      "B": "Rec. 6 covers terrorism-related TFS and Rec. 13 covers correspondent banking relationships.",
+      "C": "FATF Rec. 24 covers legal persons (companies), Rec. 25 covers legal arrangements (trusts), and Rec. 11 requires maintaining domestic/international transaction and CDD records for at least five years.",
+      "D": "Recs. 1–2 govern RBA and national policy coordination; Rec. 40 governs cross-border supervisory/FIU cooperation."
+    }
+  },
+  {
+    "id": 1055,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 5,
+    "section": "hk_compliance",
+    "question": "Under Schedule 2 of Hong Kong's Anti-Money Laundering and Counter-Terrorist Financing Ordinance (AMLO, Cap. 615), which occasional transaction by a walk-in non-account customer triggers mandatory full Customer Due Diligence (CDD)?",
+    "options": {
+      "A": "CDD applies strictly to corporate entities and never to natural-person walk-in customers.",
+      "B": "An occasional wire transfer equal to or exceeding HK$8,000, or another occasional transaction equal to or exceeding HK$120,000 (or any transaction where ML/TF is suspected).",
+      "C": "Only cash deposits exceeding HK$1,000,000; wire transfers of any size are exempt for walk-in clients.",
+      "D": "Occasional transactions above HK$500,000 only, with no trigger when ML/TF is suspected below that amount."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "AMLO Schedule 2 CDD applies equally to natural persons, legal persons, and legal arrangements.",
+      "B": "AMLO Schedule 2 s.3 requires CDD when establishing a business relationship, carrying out occasional transactions ≥ HK$120,000, wire transfers ≥ HK$8,000 (also virtual asset transfers ≥ HK$8,000 for VASPs), or whenever ML/TF is suspected or prior CDD is doubted.",
+      "C": "HK$1,000,000 is far above the statutory trigger; occasional wire transfers ≥ HK$8,000 require CDD.",
+      "D": "Suspicion of ML/TF always triggers CDD regardless of transaction amount, even HK$100."
+    }
+  },
+  {
+    "id": 1056,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 6,
+    "section": "hk_compliance",
+    "question": "A Hong Kong licensed corporation onboards a customer who is the spouse of a sitting foreign cabinet minister (a non-Hong Kong Politically Exposed Person, or PEP). Under AMLO Schedule 2, which Enhanced Due Diligence (EDD) package is MANDATORY?",
+    "options": {
+      "A": "Obtain senior management approval before establishing the relationship, take reasonable measures to establish source of wealth AND source of funds, and conduct enhanced ongoing monitoring.",
+      "B": "Decline the onboarding automatically because Hong Kong law bans all PEPs and their relatives from holding accounts.",
+      "C": "Apply simplified due diligence (SDD) because the account is opened in the spouse's name rather than the minister's.",
+      "D": "Collect only the spouse's HKID copy and waive source-of-wealth checks since the spouse is a homemaker."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Foreign/non-HK PEPs (and their family members / close associates) are automatically high-risk under AMLO Schedule 2, requiring senior management approval, source-of-wealth + source-of-funds verification, and enhanced ongoing monitoring.",
+      "B": "Being a PEP is not illegal and does not trigger an automatic statutory ban; it mandates EDD and calibrated risk controls.",
+      "C": "Family members and close associates of PEPs carry heightened corruption/bribery exposure and fall squarely within EDD rules.",
+      "D": "Not investigating source of wealth (how overall net worth was accumulated) and source of funds breaches core PEP EDD obligations."
+    }
+  },
+  {
+    "id": 1057,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 7,
+    "section": "hk_compliance",
+    "question": "An MLRO in Hong Kong identifies credible red flags suggesting a corporate client is laundering proceeds of fraud via pass-through transfers and files a Suspicious Transaction Report (STR) with the Joint Financial Intelligence Unit (JFIU). What is the statutory trigger and effect of JFIU's 'consent / no-consent' response?",
+    "options": {
+      "A": "The trigger is 'knowledge or suspicion' of money laundering/terrorist financing (OSCO/DTROP/UNATMO); obtaining JFIU consent provides a statutory defence against the dealing offence—it does NOT certify the funds are clean.",
+      "B": "Receiving a JFIU 'Letter of Consent' proves the customer is innocent and removes the need for any further transaction monitoring.",
+      "C": "If JFIU issues a 'No Consent' letter, the bank should immediately wire the balance back to the customer while explaining 'JFIU blocked it.'",
+      "D": "The MLRO must wait until criminal prosecutors secure a court conviction before submitting an STR."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Filing under s.25A of OSCO (Cap. 455) occurs upon knowledge or suspicion; JFIU consent merely grants a statutory defence for continuing to deal with property and does not absolve the firm from ongoing AML risk decisions or civil duties.",
+      "B": "JFIU consent is strictly a legal defence to dealing with suspected proceeds, never an endorsement or clearance of the client's integrity.",
+      "C": "Executing the transfer ignores the risk of a dealing offence, and citing JFIU constitutes illegal tipping-off.",
+      "D": "Waiting for proof beyond reasonable doubt violates 'as soon as practicable' STR reporting duties; suspicion—not proof—is the threshold."
+    }
+  },
+  {
+    "id": 1058,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 8,
+    "section": "hk_compliance",
+    "question": "Two days after filing an STR on a client, the relationship manager receives an angry email from the client demanding to know why a payment is delayed and submitting a PDPO Data Access Request for 'all internal compliance emails mentioning me.' How should the MLRO respond?",
+    "options": {
+      "A": "Tell the client 'we suspect you of money laundering and have frozen your funds for JFIU' to stay transparent.",
+      "B": "Call the client informally on WhatsApp to warn them off-the-record that compliance escalated their transfers.",
+      "C": "Attach a redacted copy of the JFIU STR acknowledgement receipt to prove the delay is not the firm's fault.",
+      "D": "Provide a neutral operational response (e.g., routine verification/review) without disclosing the STR or investigation, and consult legal counsel on PDPO exemptions (s.58 crime prevention) so compliance records do not cause tipping-off."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Explicitly telling the customer about ML suspicion tied to an STR/investigation violates anti-tipping-off laws.",
+      "B": "Off-channel verbal warnings are still unlawful tipping-off and expose the employee to criminal prosecution.",
+      "C": "Sending any STR reference or receipt directly commits the criminal offence of tipping-off under OSCO s.25A(5).",
+      "D": "Disclosing that an STR was filed or that an investigation is underway is the criminal offence of tipping-off under OSCO s.25A(5). PDPO s.58 provides exemptions where disclosure would likely prejudice crime prevention or detection."
+    }
+  },
+  {
+    "id": 1059,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 9,
+    "section": "hk_compliance",
+    "question": "A former customer based in the EU closes their Hong Kong brokerage account and sends a GDPR/PDPO erasure request demanding immediate deletion of all KYC passports, wire logs, and STR files after 30 days. What is the CORRECT regulatory retention action?",
+    "options": {
+      "A": "Send copies of the customer's STR filing directly to the customer as proof that erasure was declined.",
+      "B": "Publish the customer's KYC file in an open archive indefinitely so it can never be accidentally purged.",
+      "C": "Decline immediate deletion of statutory AML records and retain CDD, transaction, and STR-related records securely for at least 5 years after the end of the business relationship/transaction under AMLO Schedule 2 (then delete per policy).",
+      "D": "Delete every KYC document and STR file immediately to avoid data-protection fines."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Disclosing STR existence commits tipping-off under OSCO s.25A(5).",
+      "B": "Indefinite unrestricted retention violates PDPO DPP2(2) and the December 2026 retention-policy direction once statutory periods end.",
+      "C": "Statutory AML record-keeping duties (AMLO Schedule 2: minimum 5 years post-relationship/transaction) override individual erasure requests; records should be segregated, access-restricted, and purged once all legal holds expire.",
+      "D": "Destroying AML records within the 5-year statutory retention period breaches AMLO and obstructs law-enforcement inquiries."
+    }
+  },
+  {
+    "id": 1060,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 10,
+    "section": "hk_compliance",
+    "question": "A Hong Kong regulated financial institution relies on an overseas corporate intermediary under AMLO s.18 to perform initial CDD on referred clients. During an inspection, the intermediary refuses to release underlying passport verification docs because of 'internal policy.' Who bears regulatory liability?",
+    "options": {
+      "A": "The Hong Kong relying financial institution remains ultimately liable for any CDD failure and must ensure written consent, qualifying-intermediary eligibility, and prompt access to CDD documents upon request.",
+      "B": "The overseas intermediary holds sole liability, completely shielding the Hong Kong firm from AMLO sanctions.",
+      "C": "Liability shifts to the client's Hong Kong registered-office secretary.",
+      "D": "No liability applies as long as the referred clients' total AUM stays below HK$50 million."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Under AMLO s.18, reliance on intermediaries never transfers liability; if the intermediary fails to satisfy statutory CDD or cannot supply records without delay, the Hong Kong FI is in breach.",
+      "B": "AMLO explicitly preserves full legal responsibility on the relying Hong Kong institution.",
+      "C": "Company secretaries have no liability for a financial institution's defective s.18 intermediary reliance.",
+      "D": "There is no AUM exemption for statutory CDD record accessibility under AMLO s.18."
+    }
+  },
+  {
+    "id": 1061,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 11,
+    "section": "hk_compliance",
+    "question": "A Hong Kong B2B trading company clearing invoices in US dollars receives a payment involving an entity designated on the US OFAC SDN list, even though that entity does not appear on Hong Kong's UNSO (Cap. 537) gazetted list. Why MUST the firm treat this as a critical sanctions risk?",
+    "options": {
+      "A": "Only Hong Kong's statutory UNSO list matters to correspondent banks handling international USD settlements.",
+      "B": "Sanctions penalties apply only when compliance staff intentionally conspire to help a designated entity.",
+      "C": "Because sanctions carry strict liability (no intent required) and USD clearing creates a US nexus exposing the transaction to OFAC enforcement, blocking/asset freezes, and loss of correspondent banking access.",
+      "D": "USD wires passing through New York correspondent banks are completely outside OFAC jurisdiction if both sender and receiver are in Asia."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Global correspondent banks screen against OFAC, EU, UK, and UN lists and will freeze or reject non-compliant USD flows and exit high-risk partners.",
+      "B": "Economic sanctions regimes such as OFAC apply strict liability: unintended breaches still trigger major fines and frozen funds.",
+      "C": "Under CGSS principles, HK firms must comply directly with UNSO/UNATMO and carefully manage extraterritorial nexus risks (e.g., USD clearing via US banks, US persons/goods) under OFAC/EU/UK regimes, which enforce strict liability.",
+      "D": "USD clearing through the US financial system establishes a direct US jurisdictional nexus routinely enforced by OFAC."
+    }
+  },
+  {
+    "id": 1062,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 12,
+    "section": "hk_compliance",
+    "question": "Company X is NOT itself named on OFAC's SDN list. However, two separate SDN-listed individuals each own 30% of Company X (combined ownership: 60%). Under OFAC's 50 Percent Rule (CGSS curriculum), how must Company X be treated?",
+    "options": {
+      "A": "Only 60% of each payment to Company X must be frozen, while the remaining 40% may be released freely.",
+      "B": "Company X is restricted only under European Union law, whereas OFAC ignores unlisted subsidiaries.",
+      "C": "Company X is automatically considered blocked/sanctioned as if it were on the SDN list because aggregate ownership by blocked persons reaches 50% or more.",
+      "D": "Company X is completely clean because neither individual individually holds 50% or more."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "OFAC blocking covers 100% of the entity's property and payment interests—partial pro-rata release is prohibited.",
+      "B": "OFAC enforces the 50% ownership rule strictly; meanwhile EU/UK regimes additionally evaluate 'control' (even below 50% ownership).",
+      "C": "OFAC's 50% Rule aggregates direct and indirect ownership by one or more blocked persons; 30% + 30% = 60% (>=50%), so Company X is blocked by operation of law even though unlisted.",
+      "D": "OFAC aggregates ownership across multiple blocked persons; only failing to aggregate would cause this error."
+    }
+  },
+  {
+    "id": 1063,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 13,
+    "section": "hk_compliance",
+    "question": "A compliance engineering team lowers its sanctions-screening fuzzy-match threshold from 85% to 98% across Chinese-to-English transliterated names specifically to cut false-positive alerts before an audit. What is the PRIMARY compliance risk?",
+    "options": {
+      "A": "Higher thresholds always catch more true matches because exact string matches eliminate noise.",
+      "B": "Unjustified threshold loosening introduces severe false negatives—missing sanctioned persons with minor spelling, spacing, or romanization variants (e.g., Cantonese vs. Mandarin transliteration).",
+      "C": "Fuzzy-match tuning affects only internal fraud alerts and never impacts regulatory sanctions screening.",
+      "D": "Eliminating alerts stops the need for delta screening when UN/OFAC lists update daily."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Raising similarity thresholds toward 100% sharply reduces recall on aliases, typos, and transliteration variants, increasing sanctions-evasion exposure.",
+      "B": "CGSS screening governance requires testing, validating, and documenting tuning changes (including transliteration, fuzzy logic, and stop-words) via below-the-line/above-the-line testing rather than blind threshold raising to shrink queues.",
+      "C": "Sanctions screening depends heavily on tuned fuzzy-matching logic, especially across multilingual scripts and entity suffixes.",
+      "D": "List-update delta screening remains essential regardless of queue volume."
+    }
+  },
+  {
+    "id": 1064,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 14,
+    "section": "hk_compliance",
+    "question": "An operations analyst at a regional bank notices an incoming cross-border wire whose SWIFT ISO 20022 `pacs.008` message leaves the originator address blank and contains an internal cover-payment remark reading 'omit Iran reference per client request.' What sanctions-evasion typology is occurring?",
+    "options": {
+      "A": "Routine message truncation caused harmlessly by legacy character-encoding limits.",
+      "B": "Wire-stripping (deliberately removing or altering originator/jurisdiction data in payment messages to evade automated sanctions filters).",
+      "C": "Approved net-settlement compression recommended by SWIFT for high-volume B2B payments.",
+      "D": "Harmless tax-optimization structuring with zero sanctions or AML relevance."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "The explicit remark instructing staff to 'omit Iran reference' proves intentional evasion—not accidental truncation.",
+      "B": "Wire-stripping removes identifying fields linked to sanctioned jurisdictions or persons—a classic CGSS evasion typology that requires immediate escalation, rejection/hold, and investigation.",
+      "C": "SWIFT and FATF Rec. 16 explicitly forbid omitting or altering mandatory originator/beneficiary transparency fields.",
+      "D": "Concealing a comprehensively sanctioned jurisdiction inside payment messages is a grave criminal sanctions-evasion offence."
+    }
+  },
+  {
+    "id": 1065,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 15,
+    "section": "hk_compliance",
+    "question": "A Hong Kong trade-finance team reviews an electronics export transaction routed through an unusual third-country intermediary, accompanied by shipping logs showing the vessel switched off its AIS transponder for 72 hours near a sanctioned coastline and transferred cargo ship-to-ship. What do these indicators represent?",
+    "options": {
+      "A": "Classic maritime and dual-use/export-control sanctions-evasion red flags requiring immediate hold, vessel/IMO history verification, end-user checks, and escalation.",
+      "B": "An acceptable trade shortcut so long as the buyer pays using a clean credit card.",
+      "C": "Standard maritime fuel-saving procedures permitted globally without further compliance documentation.",
+      "D": "A low-risk domestic Hong Kong transaction exempt from end-user verification."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "AIS 'dark activity,' ship-to-ship transfers, unusual transshipment hubs, and sensitive electronics/dual-use goods are textbook CGSS evasion typologies designed to mask origin, destination, or sanctioned counterparties.",
+      "B": "Payment method does not erase illegal export-control, dual-use, or maritime sanctions exposure on the underlying goods and voyage.",
+      "C": "Vessels do not legitimately disable mandatory AIS safety transponders for 72 hours off sanctioned coasts to conduct covert transfers.",
+      "D": "Multi-country routing and cargo transfers negate any 'domestic' assumption and heighten transshipment evasion risk."
+    }
+  },
+  {
+    "id": 1066,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 16,
+    "section": "hk_compliance",
+    "question": "A trading company submits an invoice to a Hong Kong bank charging US$450 per box for ordinary plastic phone cases (market value ~US$3/box) shipped to an affiliated shell entity overseas. Which Trade-Based Money Laundering (TBML) technique is MOST clearly demonstrated?",
+    "options": {
+      "A": "Phantom shipment, because the bank already inspected the warehouse container seals physically.",
+      "B": "Multiple invoicing, because the supplier used two different ink colors on the invoice header.",
+      "C": "Over-invoicing of goods—inflating unit price above fair market value to transfer disguised value across borders to the exporter.",
+      "D": "Under-invoicing, because charging US$450 moves value from the exporter to the importer."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Phantom shipment involves zero goods actually moving; inflated unit pricing of real merchandise is over-invoicing.",
+      "B": "Multiple invoicing bills the exact same shipment more than once to trigger duplicate payments.",
+      "C": "Over-invoicing allows the importer to justify remitting excess funds abroad under the guise of legitimate merchandise trade, moving illicit value across borders.",
+      "D": "Over-invoicing moves value toward the exporter (the importer overpays); under-invoicing moves value toward the importer (the importer underpays relative to market value)."
+    }
+  },
+  {
+    "id": 1067,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 17,
+    "section": "hk_compliance",
+    "question": "During documentary credit (Letter of Credit) checks, a Hong Kong compliance reviewer notes: (1) the HS code describes industrial valves while the bill of lading lists 'textiles,' (2) payment comes from an unrelated third party in a high-risk secrecy jurisdiction, and (3) the port of loading changed unexpectedly mid-voyage. What is the BEST action?",
+    "options": {
+      "A": "Ask the buyer to edit the PDF bill of lading internally so the words match 'industrial valves.'",
+      "B": "Approve payment immediately because banks deal in documents on their face and need not investigate ML/TF red flags.",
+      "C": "Waive the unrelated third-party payer check because the invoice amount is under US$2 million.",
+      "D": "Treat the discrepancies as cumulative TBML and sanctions red flags—freeze release pending enhanced document/price verification, vessel/counterparty screening, third-party rationale review, and STR assessment."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Instructing or allowing alteration of transport documents destroys evidence and facilitates trade fraud/TBML.",
+      "B": "While commercial LC rules focus on facial compliance, AML/CTF and sanctions laws supersede banking custom when red flags appear.",
+      "C": "High-risk TBML schemes routinely stay far below US$2 million to evade manual review thresholds.",
+      "D": "Document mismatches (goods description vs. HS code), unrelated third-party payers, and anomalous routing are core FATF/HKMA TBML red flags demanding cross-document reconciliation and escalation before settlement."
+    }
+  },
+  {
+    "id": 1068,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 18,
+    "section": "hk_compliance",
+    "question": "An investigator traces payments moving continuously among four newly incorporated shell companies in BVI, Hong Kong, and Dubai: Company A pays B for 'advisory,' B pays C for 'software,' C pays D for 'marketing,' and D returns virtually the same funds to A via 'licensing'—with no staff or tangible output. What typology does this describe?",
+    "options": {
+      "A": "Round-tripping using layered shell companies and sham commercial invoices to disguise the origin and simulate legitimate business turnover.",
+      "B": "Valid capital-injection reporting requiring no source-of-funds or business-purpose check.",
+      "C": "Simplified due diligence eligibility because 'software' and 'marketing' are intangible goods.",
+      "D": "Normal cash-pooling performed by every publicly listed multinational retail group."
+    },
+    "correct": "A",
+    "justification": {
+      "A": "Circular money flows across shell entities using vague service invoices ('consulting,' 'licensing,' 'marketing') create false economic substance and obscure beneficial ownership and illicit origin.",
+      "B": "Circular flows with zero underlying employees or deliverables are prime AML/tax-evasion red flags requiring investigation and potential STR filing.",
+      "C": "Intangible service invoices are notoriously favored in TBML because fair-market price benchmarking is harder than physical commodities.",
+      "D": "Legitimate treasury cash-pooling links operating subsidiaries with transparent ownership, real payroll/assets, and documented intercompany loans—not circular sham invoices."
+    }
+  },
+  {
+    "id": 1069,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 19,
+    "section": "hk_compliance",
+    "question": "Under Hong Kong's Stablecoins Ordinance (Cap. 656, effective 1 August 2025), a company wishes to issue a HKD-referenced stablecoin in Hong Kong and actively market it to Hong Kong retail users. What is the core regulatory requirement?",
+    "options": {
+      "A": "Maintain 10% fractional cash reserves backed by speculative altcoins so yields stay competitive.",
+      "B": "Apply for a Hong Kong Trust or Company Service Provider (TCSP) licence instead of an HKMA licence.",
+      "C": "Register solely as a domain name under HKIRC; stablecoins are unregulated software tokens.",
+      "D": "Obtain a licence from the Hong Kong Monetary Authority (HKMA) under Cap. 656 and comply with reserve-asset backing, par-value redemption, AML/CTF, governance, and advertising/offering restrictions."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Cap. 656 requires robust, segregated, high-quality liquid reserve backing to meet redemption at par—not speculative fractional reserves.",
+      "B": "TCSP licensing governs corporate/trust formation services, not fiat-referenced stablecoin issuance.",
+      "C": "Issuing or marketing fiat-referenced stablecoins in Hong Kong requires HKMA licensing under Cap. 656—not merely software registration.",
+      "D": "Cap. 656 establishes the HKMA licensing regime for fiat-referenced stablecoin issuers in Hong Kong, enforcing full high-quality reserve backing, timely redemption at par, AML/CTF controls, and curbs on offering/advertising unlicensed FRS."
+    }
+  },
+  {
+    "id": 1070,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 20,
+    "section": "hk_compliance",
+    "question": "A Hong Kong virtual asset compliance team screens only the direct sending wallet address against a static blacklist text file during USDT deposits. Why is this inadequate compared to enterprise KYT (Know Your Transaction) blockchain analytics?",
+    "options": {
+      "A": "Because USDT operates off-chain in paper envelopes, making blockchain addresses irrelevant.",
+      "B": "Attackers use intermediary hops, chain-hopping bridges, mixers, and newly generated peel-chain wallets; KYT analyzes multi-hop direct and indirect exposure, entity clustering, and behavioral typologies.",
+      "C": "Because KYT eliminates the need to perform any KYC/CDD on the platform's own account holders.",
+      "D": "Because static blacklists work accurately only for Bitcoin, whereas Tron and Ethereum lack transaction histories."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "USDT settles on public blockchains (e.g., Ethereum, Tron) where full multi-hop graph tracing is essential and feasible.",
+      "B": "Static single-hop address blacklists miss laundering flows routed through one or more clean-looking intermediate wallets, mixers, cross-chain bridges, or sanctioned-service clusters.",
+      "C": "KYT complements—never replaces—full customer identity verification, beneficial ownership checks, and ongoing monitoring.",
+      "D": "Tron and Ethereum maintain full immutable public transaction graphs suited for multi-hop KYT scoring."
+    }
+  },
+  {
+    "id": 1071,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 21,
+    "section": "hk_compliance",
+    "question": "A B2B cross-border payment orchestration software platform embeds an AI copilot to prepare vendor payouts. Which operating model BEST aligns with AML/CTF payment controls and non-bank software boundaries?",
+    "options": {
+      "A": "Skip invoice matching and beneficiary screening whenever the vendor was found via a messaging app.",
+      "B": "Allow unattended 24/7 AI agents to autonomously release cross-border wires without human sign-off to maximize speed.",
+      "C": "The AI prepares and drafts the payment with invoice matching and screening flags; an authorized named human explicitly reviews and releases it—and the platform clearly states it is software, not a bank, custodian, or settlement provider.",
+      "D": "Market the software layer publicly as a 'licensed bank and custodian holding client deposits directly.'"
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Informal vendor onboarding via messaging apps is a high-risk business-email-compromise and mule-account vector.",
+      "B": "Unattended autonomous payouts dramatically amplify fraud, BEC, sanctions-breach, and AML exposure.",
+      "C": "Enforcing human-in-the-loop release ('draft -> approve'), verifying payment purpose/beneficiary screening prior to execution, and accurately stating non-bank/non-PSP boundaries prevents unauthorized autonomous transfers and regulatory misrepresentation.",
+      "D": "Misrepresenting a software orchestration layer as a licensed bank, custodian, or PSP violates financial-services laws and claims controls."
+    }
+  },
+  {
+    "id": 1072,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 22,
+    "section": "hk_compliance",
+    "question": "A Hong Kong bank provides a USD/HKD correspondent account to a regional payment aggregator. During review, the bank discovers the aggregator is silently allowing smaller unlicensed offshore money changers to clear funds through the account ('nested' relationships) with no downstream transparency. What is the key risk?",
+    "options": {
+      "A": "The primary risk is purely IT printer-paper exhaustion from extra PDF bank statements.",
+      "B": "Downstream transparency is banned globally by FATF confidentiality rules.",
+      "C": "No risk exists as long as the aggregator itself holds a valid business-registration certificate in its home city.",
+      "D": "Loss of visibility into underlying senders, beneficiaries, and risk profiles (KYCC / nested correspondent risk), potentially masking shell banks, sanctions evasion, and layered illicit flows."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Nested unregulated clearing represents severe financial-crime, sanctions, and regulatory enforcement risk.",
+      "B": "FATF Rec. 13 and AMLO actively expect transparency into downstream access to mitigate nested-relationship abuse.",
+      "C": "Business registration does not vet downstream sub-respondents, prevent shell-bank nesting, or assure AML/sanctions screening.",
+      "D": "FATF Rec. 13 requires prohibiting shell-bank relationships and conducting thorough correspondent due diligence, including understanding downstream/nested access and AML controls (KYCC)."
+    }
+  },
+  {
+    "id": 1073,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 23,
+    "section": "hk_compliance",
+    "question": "A client of an SFC-licensed VATP wants to whitelist an unhosted (self-hosted) personal hardware wallet for withdrawing HK$250,000 in BTC. What control BEST verifies ownership and reduces illicit counterparty risk?",
+    "options": {
+      "A": "Disable KYT checks on withdrawals because money-laundering risk exists only on deposits.",
+      "B": "Accept a cropped smartphone screenshot of any wallet app submitted via email as conclusive proof of ownership.",
+      "C": "Perform wallet-ownership verification (e.g., cryptographic message signature or controlled micro-deposit/Satoshi test), screen the wallet via KYT for indirect illicit exposure, enforce whitelisting, and collect required FATF/AMLO counterparty info.",
+      "D": "Allow unlimited instant withdrawals to arbitrary unwhitelisted addresses within 60 seconds of a password reset."
+    },
+    "correct": "C",
+    "justification": {
+      "A": "Outgoing transfers to sanctioned wallets, darknet markets, mixers, or scam addresses expose the VATP to major sanctions and AML breaches.",
+      "B": "Screenshots are trivially forged or copied from public explorers and cannot prove control of the private key.",
+      "C": "Because unhosted wallets lack a counterparty VASP to exchange Travel Rule payloads with, platforms mitigate risk through cryptographic ownership proof, KYT risk scoring, strict whitelisting, and risk-based transaction limits.",
+      "D": "Combining credential resets with instant unwhitelisted crypto withdrawals creates severe account-takeover and irreversible-loss exposure."
+    }
+  },
+  {
+    "id": 1074,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 24,
+    "section": "hk_compliance",
+    "question": "A newly incorporated private Hong Kong limited company keeps no Significant Controllers Register (SCR), claiming 'our shareholding is already in the public Companies Registry NNC1.' Under Companies Ordinance (Cap. 622, Part 12 Division 2A), which statement is TRUE?",
+    "options": {
+      "A": "The SCR is required to be published openly on the internet and filed with the Companies Registry every quarter.",
+      "B": "Only Hong Kong-listed public corporations must maintain an SCR; private SMEs and dormant companies are exempt.",
+      "C": "Filing Form NNC1 and annual NAR1 automatically satisfies SCR obligations, so no separate register is required.",
+      "D": "Almost every non-listed HK company must keep a private SCR in Hong Kong covering 5 control tests (>25% shares, >25% votes, majority board control, significant influence/control, or trust/firm control); updates are due within 7 days, notice replies within 1 month, and non-compliance carries HK$25,000 plus HK$700/day."
+    },
+    "correct": "D",
+    "justification": {
+      "A": "Under current Cap. 622 rules, the SCR is NOT filed at the Companies Registry and is NOT open to public inspection.",
+      "B": "Listed companies are exempt (regulated separately under SFO Part XV); private, unlisted public, and dormant HK companies must all keep an SCR.",
+      "C": "The register of members/NNC1 records legal shareholders only—not beneficial/indirect controllers or significant influence through trusts and holding layers.",
+      "D": "Under Cap. 622 Div. 2A, the SCR is NOT filed publicly at the Companies Registry; it must be maintained privately in HK (inspectable by law enforcement and named controllers) with strict 7-day/1-month clocks and level 4 + daily fines."
+    }
+  },
+  {
+    "id": 1075,
+    "domain": 8,
+    "domain_name": "CAMS / AML, Sanctions & Virtual Assets",
+    "question_num": 25,
+    "section": "hk_compliance",
+    "question": "A Hong Kong TCSP licensee performing AMLO CDD and Cap. 622 SCR setup for a multi-layered company owned by a BVI holding company and a nominee director must (a) appoint a Designated Representative (DR) and (b) verify the Ultimate Beneficial Owner (UBO). Which approach is COMPLIANT?",
+    "options": {
+      "A": "List the nominee director as the sole UBO and appoint an overseas tourist residing outside Hong Kong as the Designated Representative.",
+      "B": "Appoint an eligible HK DR (HK TCSP licensee, HK CPA/lawyer, or HK-resident director/employee/member) and independently trace and verify the chain of ownership beyond nominees (using registries, shareholder registers, trust deeds, and ID docs).",
+      "C": "Skip appointing a Designated Representative because a licensed TCSP only serves banks, not private Hong Kong SMEs.",
+      "D": "Accept an unsigned Excel org chart emailed by the client as conclusive proof without checking corporate registries or share registers."
+    },
+    "correct": "B",
+    "justification": {
+      "A": "Stopping at a nominee hides the real beneficial controller, and a non-professional DR must be a natural person resident in Hong Kong.",
+      "B": "Cap. 622 requires a qualified HK DR to assist law enforcement with SCR inquiries, and AMLO Part 5A/Schedule 2 requires TCSPs to verify UBOs through independent reliable sources rather than stopping at corporate layers or nominee self-declarations.",
+      "C": "Every applicable Hong Kong company must designate at least one DR, regardless of whether its clients are banks or SMEs.",
+      "D": "Unverified client self-declarations do not meet AMLO's requirement to take reasonable measures to verify beneficial ownership."
+    }
+  }
+]

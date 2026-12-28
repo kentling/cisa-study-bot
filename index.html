@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CISA Study Bot — Adaptive Learning</title>
+<title>CISA Study Bot — Adaptive Learning &amp; HK Compliance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
 --color-warning:#964219;--color-warning-highlight:#ddcfc6;
 --color-orange:#da7101;--color-blue:#006494;--color-purple:#7a39bb;
 --color-gold:#d19900;
+--color-d6:#0e7490;--color-d7:#4f46e5;--color-d8:#b45309;
 --radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;
 --shadow-sm:0 1px 2px oklch(0.2 0.01 80/.06);--shadow-md:0 4px 12px oklch(0.2 0.01 80/.08);--shadow-lg:0 12px 32px oklch(0.2 0.01 80/.12);
 --font-body:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;
@@ -37,6 +38,7 @@
 --color-warning:#bb653b;--color-warning-highlight:#564942;
 --color-orange:#fdab43;--color-blue:#5591c7;--color-purple:#a86fdf;
 --color-gold:#e8af34;
+--color-d6:#22d3ee;--color-d7:#818cf8;--color-d8:#f59e0b;
 --shadow-sm:0 1px 2px oklch(0 0 0/.2);--shadow-md:0 4px 12px oklch(0 0 0/.3);--shadow-lg:0 12px 32px oklch(0 0 0/.4);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -51,7 +53,7 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 .header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-6);background:var(--color-surface);border-bottom:1px solid var(--color-divider);gap:var(--space-4)}
 .header h1{font-size:var(--text-lg);font-weight:600;display:flex;align-items:center;gap:var(--space-2)}
 .header-actions{display:flex;align-items:center;gap:var(--space-3)}
-.sidebar{background:var(--color-surface);border-right:1px solid var(--color-divider);overflow-y:auto;padding:var(--space-4)}
+.sidebar{background:var(--color-surface);border-right:1px solid var(--color-divider);overflow-y:auto;padding:var(--space-4);display:flex;flex-direction:column}
 .main{overflow-y:auto;padding:var(--space-8)}
 
 /* Sidebar */
@@ -60,10 +62,15 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 .domain-btn{display:flex;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);font-size:var(--text-sm);text-align:left;margin-bottom:var(--space-1);position:relative}
 .domain-btn:hover{background:var(--color-surface-offset)}
 .domain-btn.active{background:var(--color-primary-highlight);color:var(--color-primary);font-weight:600}
+.domain-btn:disabled{opacity:.45;cursor:not-allowed}
 .domain-btn .badge{margin-left:auto;font-size:var(--text-xs);font-family:var(--font-mono);padding:1px 6px;border-radius:var(--radius-full);background:var(--color-surface-offset);color:var(--color-text-muted);font-weight:500}
 .domain-btn .badge.weak{background:oklch(from var(--color-error) l c h/.15);color:var(--color-error)}
 .domain-btn .badge.strong{background:oklch(from var(--color-success) l c h/.15);color:var(--color-success)}
 .domain-btn .badge.medium{background:oklch(from var(--color-gold) l c h/.15);color:var(--color-gold)}
+.sidebar-footer{margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--color-divider);font-size:var(--text-xs);line-height:1.5;color:var(--color-text-muted)}
+.sidebar-footer a{color:var(--color-primary);font-weight:500;text-decoration:none}
+.sidebar-footer a:hover{text-decoration:underline;color:var(--color-primary-hover)}
+.sidebar-footer .footer-note{font-size:11px;color:var(--color-text-faint);margin-top:2px}
 
 /* Stats cards */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-3);margin-bottom:var(--space-6)}
@@ -81,6 +88,7 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 .question-meta{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}
 .question-meta .tag{font-size:var(--text-xs);padding:2px 10px;border-radius:var(--radius-full);font-weight:500}
 .tag-domain{background:var(--color-primary-highlight);color:var(--color-primary)}
+.tag-ext{background:oklch(from var(--color-d7) l c h/.14);color:var(--color-d7)}
 .tag-difficulty{background:var(--color-surface-offset);color:var(--color-text-muted)}
 .tag-weak{background:oklch(from var(--color-error) l c h/.12);color:var(--color-error)}
 .tag-strategic{background:oklch(from var(--color-gold) l c h/.15);color:var(--color-gold)}
@@ -138,7 +146,7 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 .theme-toggle:hover{background:var(--color-surface-offset);color:var(--color-text)}
 
 /* Modes panel */
-.mode-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);max-width:800px;margin:0 auto var(--space-6)}
+.mode-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);max-width:800px;margin:0 auto var(--space-6)}
 .mode-card{background:var(--color-surface);border:1.5px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);cursor:pointer;transition:all var(--transition-interactive)}
 .mode-card:hover{border-color:var(--color-primary);box-shadow:var(--shadow-md)}
 .mode-card.recommended{border-color:var(--color-primary);background:oklch(from var(--color-primary) l c h/.04)}
@@ -151,7 +159,7 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 .nav-actions{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto}
 
 /* Session summary */
-.session-summary{text-align:center;max-width:600px;margin:0 auto}
+.session-summary{text-align:center;max-width:720px;margin:0 auto}
 .session-summary .score{font-size:var(--text-xl);font-weight:700;font-family:var(--font-mono);margin:var(--space-4) 0}
 
 /* Streak */
@@ -169,7 +177,7 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 @media(max-width:768px){
 .app{grid-template-columns:1fr}
 .sidebar{display:none;position:fixed;inset:0;z-index:100;padding-top:60px}
-.sidebar.open{display:block}
+.sidebar.open{display:flex;flex-direction:column}
 .main{padding:var(--space-4)}
 .question-card{padding:var(--space-5)}
 .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -195,7 +203,7 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 <div id="loading" class="loading-overlay">
   <div class="spinner"></div>
   <h2>Loading CISA Question Bank</h2>
-  <p>Importing 932 questions from your book...</p>
+  <p id="loadingText">Importing 932 CISA + 75 HK/AI/CAMS questions...</p>
 </div>
 
 <div class="app" id="app" style="display:none">
@@ -219,12 +227,19 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
       <button class="domain-btn" data-mode="review">📊 Dashboard</button>
     </div>
     <div class="sidebar-section">
-      <div class="sidebar-title">Domains</div>
+      <div class="sidebar-title">CISA Core Domains</div>
       <button class="domain-btn" data-domain="1">D1 · Audit Process<span class="badge" id="d1badge">—</span></button>
       <button class="domain-btn" data-domain="2">D2 · Governance<span class="badge" id="d2badge">—</span></button>
       <button class="domain-btn" data-domain="3">D3 · Acquisition<span class="badge" id="d3badge">—</span></button>
       <button class="domain-btn" data-domain="4">D4 · Operations<span class="badge" id="d4badge">—</span></button>
       <button class="domain-btn" data-domain="5">D5 · Protection<span class="badge" id="d5badge">—</span></button>
+    </div>
+    <div class="sidebar-section" id="hkTracksSection">
+      <div class="sidebar-title">HK &amp; Compliance Tracks</div>
+      <button class="domain-btn" data-mode="hk_sprint" id="modeSprintBtn">🇭🇰 HK &amp; AI Sprint (25Q)</button>
+      <button class="domain-btn" data-domain="6">D6 · HK SFC 2027 &amp; PDPO<span class="badge" id="d6badge">—</span></button>
+      <button class="domain-btn" data-domain="7">D7 · ISO 42001 &amp; AI Gov<span class="badge" id="d7badge">—</span></button>
+      <button class="domain-btn" data-domain="8">D8 · CAMS / AML &amp; VA<span class="badge" id="d8badge">—</span></button>
     </div>
     <div class="sidebar-section">
       <div class="sidebar-title">Quick Stats</div>
@@ -233,6 +248,10 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
         <div style="display:flex;justify-content:space-between;margin-bottom:4px">Accuracy <span id="sideAccuracy" style="font-family:var(--font-mono);color:var(--color-text)">—</span></div>
         <div style="display:flex;justify-content:space-between">Streak <span id="sideStreak" style="font-family:var(--font-mono);color:var(--color-text)">0</span></div>
       </div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="https://safeharbour.hk" target="_blank" rel="noopener noreferrer">Safe Harbour Academy · safeharbour.hk</a>
+      <div class="footer-note">Independent advisory · not a CB · no insurance licence</div>
     </div>
   </aside>
 
@@ -246,10 +265,11 @@ a,button,[role="button"],input,select{transition:color var(--transition-interact
 // CISA ADAPTIVE STUDY BOT ENGINE
 // ============================================================
 
+const STORAGE_KEY = 'cisa_study_bot_v2';
 let QUESTIONS = [];
 let STATE = {
-  answers: {},        // questionId -> {selected, correct, timestamp, domain, responseTime}
-  domainStats: {},    // domain -> {correct, wrong, total, keywords:{}}
+  answers: {},        // questionId -> {selected, correct, timestamp, domain, responseTime, retriedCorrect}
+  domainStats: {},    // domain -> {correct, wrong, total}
   currentQuestion: null,
   currentMode: 'smart',
   currentDomain: null,
@@ -264,6 +284,10 @@ let STATE = {
   examQuestions: [],
   examIndex: 0,
   examAnswers: {},
+  sprintQuestions: [],
+  sprintIndex: 0,
+  sprintAnswers: {},
+  sprintStartTime: 0,
 };
 
 // Domain metadata
@@ -273,9 +297,22 @@ const DOMAINS = {
   3: {name:'IS Acquisition, Development & Implementation', short:'Acquisition', weight:12, color:'var(--color-purple)'},
   4: {name:'IS Operations and Business Resilience', short:'Operations', weight:23, color:'var(--color-orange)'},
   5: {name:'Protection of Information Assets', short:'Protection', weight:26, color:'var(--color-success)'},
+  6: {name:'HK SFC 2027, PDPO & Cyber Resilience', short:'HK SFC & PDPO', weight:0, isExtension:true, color:'var(--color-d6)'},
+  7: {name:'ISO/IEC 42001 & AI Governance', short:'ISO 42001 & AI Gov', weight:0, isExtension:true, color:'var(--color-d7)'},
+  8: {name:'CAMS / AML, Sanctions & Virtual Assets', short:'CAMS / AML & VA', weight:0, isExtension:true, color:'var(--color-d8)'},
 };
 
-// CISA topic keywords for classification
+function isCoreQuestion(q) {
+  return Boolean(q) && !DOMAINS[q.domain]?.isExtension;
+}
+function getCoreQuestions() {
+  return QUESTIONS.filter(isCoreQuestion);
+}
+function getExtQuestions() {
+  return QUESTIONS.filter(q => DOMAINS[q.domain]?.isExtension);
+}
+
+// Topic keywords for classification (multi-word phrases prevent false matches on CISA Core questions)
 const TOPIC_KEYWORDS = {
   'risk_assessment': ['risk assessment','risk-based','risk analysis','risk management','risk appetite','residual risk','inherent risk','risk register','risk treatment','risk response'],
   'audit_planning': ['audit plan','audit charter','audit scope','audit objective','engagement letter','audit program','audit schedule','audit committee'],
@@ -295,6 +332,14 @@ const TOPIC_KEYWORDS = {
   'cloud_computing': ['cloud','SaaS','PaaS','IaaS','cloud security','cloud computing','virtual','virtualization','hypervisor','container'],
   'compliance': ['compliance','regulatory','regulation','GDPR','SOX','HIPAA','audit standard','ISACA standard','professional standard','code of ethics','independence','objectivity'],
   'outsourcing': ['outsourcing','third party','vendor','SLA','service level','right to audit','vendor management','service provider','subcontractor'],
+  'sfc_2027_auth': ['26EC35','SFO/IS/021/2026','passkey','FIDO2','WebAuthn','device binding','bound device','phishing-resistant','one-time password','manager-in-charge','MIC-OMO','MIC-IT','impossible travel'],
+  'hk_pdpo_privacy': ['PDPO','Cap. 486','PCPD','Data Protection Principle','data processor','breach notification','retention period policy','automated decision-making','agentic AI','data access request'],
+  'hk_pcicso_cyber': ['Cap. 653','PCICSO','critical infrastructure','critical computer system','OCCICS','immutable backup','cyber-insurance','privileged access management','tabletop IR','endpoint detection'],
+  'iso_42001_aims': ['ISO/IEC 42001','42001:2023','AIMS','AIIA','impact assessment','Annex A','Annex B','Statement of Applicability','Annex SL','Harmonized Structure'],
+  'ai_governance': ['retrieval-augmented generation','vector database','prompt injection','shadow AI','human oversight','automation bias','ISO/IEC 17021','impartiality','certification body','ConflictFirewall','third-party model'],
+  'aml_fatf_amlo': ['FATF','AMLO','Cap. 615','JFIU','suspicious transaction report','tipping-off','OSCO','Politically Exposed Person','enhanced due diligence','Travel Rule','Schedule 2','source of wealth'],
+  'sanctions_tbml': ['CGSS','sanctions screening','OFAC','50% rule','50 Percent Rule','wire-stripping','AIS transponder','TBML','over-invoicing','under-invoicing','phantom shipment','bill of lading','dual-use','UNSO'],
+  'vasp_stablecoin_scr': ['Stablecoins Ordinance','Cap. 656','VASP','VATP','Know Your Transaction','KYT','unhosted wallet','blockchain analytics','TCSP','Significant Controllers Register','Cap. 622','Designated Representative'],
 };
 
 // Classify a question into topics based on keywords
@@ -310,43 +355,40 @@ function classifyQuestion(q) {
 }
 
 // ============================================================
-// STRATEGIC QUESTION SELECTION (Spaced Repetition + Weakness)
+// STRATEGIC QUESTION SELECTION (CISA Core D1-D5 Only)
 // ============================================================
 
 function getSmartQuestion() {
+  // Strictly scoped to CISA Core D1-D5 so official CISA exam practice stays pure.
   // Priority system:
-  // 1. Previously wrong questions not yet retried (40% chance)
-  // 2. Questions from weakest domain/topic (35% chance)
-  // 3. Unseen questions from domains weighted by exam weight (20%)
-  // 4. Random unseen (5%)
+  // 1. Previously wrong core questions not yet retried (40% chance)
+  // 2. Questions from weakest core domain/topic (35% chance)
+  // 3. Unseen core questions weighted by exam domain weight (20%)
+  // 4. Random unseen core (5%)
+  const coreQuestions = getCoreQuestions();
+  if (coreQuestions.length === 0) return null;
 
+  const coreIds = new Set(coreQuestions.map(q => q.id));
   const answered = new Set(Object.keys(STATE.answers).map(Number));
-  const wrongQIds = Object.entries(STATE.answers)
-    .filter(([,a]) => !a.correct)
-    .map(([id,]) => Number(id));
-  
-  // Questions answered wrong that haven't been retried correctly
-  const unresolvedWrong = wrongQIds.filter(id => {
-    const history = STATE.answers[id];
-    return !history.retriedCorrect;
-  });
+  const unresolvedWrong = Object.entries(STATE.answers)
+    .filter(([id, a]) => coreIds.has(Number(id)) && !a.correct && !a.retriedCorrect)
+    .map(([id]) => Number(id));
 
-  const unseen = QUESTIONS.filter(q => !answered.has(q.id));
+  const unseen = coreQuestions.filter(q => !answered.has(q.id));
   const roll = Math.random();
 
   // Priority 1: Retry wrong answers
   if (roll < 0.4 && unresolvedWrong.length > 0) {
     const qId = unresolvedWrong[Math.floor(Math.random() * unresolvedWrong.length)];
-    return QUESTIONS.find(q => q.id === qId);
+    return coreQuestions.find(q => q.id === qId);
   }
 
-  // Priority 2: Weakest domain/topic
+  // Priority 2: Weakest core domain/topic
   if (roll < 0.75) {
     const weakDomain = getWeakestDomain();
-    const weakTopics = getWeakTopics();
+    const weakTopics = getWeakTopics(true);
     let pool;
     if (weakTopics.length > 0 && Math.random() < 0.6) {
-      // Pick from weak topic
       const topic = weakTopics[0].topic;
       pool = unseen.filter(q => classifyQuestion(q).includes(topic));
     }
@@ -358,7 +400,7 @@ function getSmartQuestion() {
     }
   }
 
-  // Priority 3: Weighted by exam domain weight
+  // Priority 3: Weighted by official CISA exam domain weight
   if (unseen.length > 0) {
     const weights = unseen.map(q => DOMAINS[q.domain]?.weight || 20);
     const totalWeight = weights.reduce((a, b) => a + b, 0);
@@ -370,8 +412,8 @@ function getSmartQuestion() {
     return unseen[unseen.length - 1];
   }
 
-  // Fallback: random from all
-  return QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+  // Fallback: random from CISA Core
+  return coreQuestions[Math.floor(Math.random() * coreQuestions.length)];
 }
 
 function getWeakestDomain() {
@@ -385,11 +427,12 @@ function getWeakestDomain() {
   return worst;
 }
 
-function getWeakTopics() {
+function getWeakTopics(coreOnly = false) {
   const topicStats = {};
   for (const [qId, ans] of Object.entries(STATE.answers)) {
     const q = QUESTIONS.find(qu => qu.id === Number(qId));
     if (!q) continue;
+    if (coreOnly && !isCoreQuestion(q)) continue;
     const topics = classifyQuestion(q);
     for (const t of topics) {
       if (!topicStats[t]) topicStats[t] = {correct: 0, wrong: 0, total: 0};
@@ -410,17 +453,18 @@ function getDomainQuestion(domain) {
   const pool = QUESTIONS.filter(q => q.domain === domain && !answered.has(q.id));
   if (pool.length === 0) {
     const all = QUESTIONS.filter(q => q.domain === domain);
-    return all[Math.floor(Math.random() * all.length)];
+    return all[Math.floor(Math.random() * all.length)] || null;
   }
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function getWeaknessQuestion() {
-  const weakTopics = getWeakTopics();
+  const coreQuestions = getCoreQuestions();
+  const weakTopics = getWeakTopics(true);
   const answered = new Set(Object.keys(STATE.answers).map(Number));
   if (weakTopics.length > 0) {
     const topic = weakTopics[Math.floor(Math.random() * Math.min(3, weakTopics.length))].topic;
-    const pool = QUESTIONS.filter(q => !answered.has(q.id) && classifyQuestion(q).includes(topic));
+    const pool = coreQuestions.filter(q => !answered.has(q.id) && classifyQuestion(q).includes(topic));
     if (pool.length > 0) return pool[Math.floor(Math.random() * pool.length)];
   }
   const weakDomain = getWeakestDomain();
@@ -672,19 +716,20 @@ function renderDashboard() {
   const accuracy = total ? Math.round((correct / total) * 100) : 0;
   const weakTopics = getWeakTopics();
   const remaining = QUESTIONS.length - total;
+  const extQuestions = getExtensionQuestions();
 
   let html = `
     <div class="stats-grid animate-in">
       <div class="stat-card"><div class="label">Questions Attempted</div><div class="value">${total}</div><div class="sub">of ${QUESTIONS.length} total</div>
-        <div class="progress-bar"><div class="fill" style="width:${(total/QUESTIONS.length*100).toFixed(1)}%;background:var(--color-primary)"></div></div>
+        <div class="progress-bar"><div class="fill" style="width:${QUESTIONS.length ? (total/QUESTIONS.length*100).toFixed(1) : 0}%;background:var(--color-primary)"></div></div>
       </div>
       <div class="stat-card"><div class="label">Overall Accuracy</div><div class="value" style="color:${accuracy>=70?'var(--color-success)':accuracy>=50?'var(--color-gold)':'var(--color-error)'}">${accuracy}%</div><div class="sub">${correct} correct / ${total-correct} wrong</div></div>
       <div class="stat-card"><div class="label">Current Streak</div><div class="value">${STATE.streak}</div><div class="sub">Best: ${STATE.maxStreak}</div></div>
       <div class="stat-card"><div class="label">Remaining</div><div class="value">${remaining}</div><div class="sub">unseen questions</div></div>
     </div>`;
 
-  // Domain breakdown
-  html += `<div class="weakness-panel animate-in"><h3>Domain Performance</h3>`;
+  // CISA Core Domain breakdown (D1-D5)
+  html += `<div class="weakness-panel animate-in"><h3>CISA Core Performance (D1–D5)</h3>`;
   for (let d = 1; d <= 5; d++) {
     const s = STATE.domainStats[d] || {correct:0, wrong:0, total:0};
     const acc = s.total ? Math.round(s.correct/s.total*100) : 0;
@@ -697,6 +742,23 @@ function renderDashboard() {
     </div>`;
   }
   html += '</div>';
+
+  // HK & Compliance Extensions breakdown (D6-D8)
+  if (extQuestions.length > 0) {
+    html += `<div class="weakness-panel animate-in" style="margin-top:var(--space-4)"><h3>HK &amp; Compliance Extensions (D6–D8)</h3>`;
+    for (let d = 6; d <= 8; d++) {
+      const s = STATE.domainStats[d] || {correct:0, wrong:0, total:0};
+      const acc = s.total ? Math.round(s.correct/s.total*100) : 0;
+      const color = acc >= 70 ? 'var(--color-success)' : acc >= 50 ? 'var(--color-gold)' : s.total ? 'var(--color-error)' : 'var(--color-text-faint)';
+      const dq = QUESTIONS.filter(q=>q.domain===d).length;
+      html += `<div class="weakness-item">
+        <div class="topic">D${d} · ${DOMAINS[d].short} <span style="color:var(--color-text-faint);font-weight:400;font-size:var(--text-xs)">(${s.total}/${dq} attempted)</span></div>
+        <div class="accuracy" style="color:${color}">${s.total ? acc+'%' : '—'}</div>
+        <div class="bar"><div class="progress-bar"><div class="fill" style="width:${acc}%;background:${color}"></div></div></div>
+      </div>`;
+    }
+    html += `<div style="margin-top:var(--space-4)"><button class="btn btn-secondary" onclick="startHkSprint()">🇭🇰 Start HK &amp; AI Sprint (25Q)</button></div></div>`;
+  }
 
   // Weak topics
   if (weakTopics.length > 0) {
@@ -724,18 +786,18 @@ function renderStudyRecommendation() {
   if (total < 5) {
     return `<div class="study-notes animate-in" style="max-width:800px;margin:var(--space-4) auto 0">
       <h4>🎯 Getting Started</h4>
-      <p>Start with Smart Study mode — it'll learn your strengths and weaknesses as you go. After 10-20 questions, the adaptive engine kicks in and strategically targets your weak areas.</p>
-      <div style="margin-top:var(--space-3)"><button class="btn btn-primary" onclick="startSmartMode()">Start Smart Study →</button></div>
+      <p>Start with Smart Study mode — it'll learn your strengths and weaknesses across CISA Core (D1–D5) as you go. For Hong Kong SFC 2027, ISO 42001 &amp; CAMS scenarios, try the 25-question HK &amp; AI Sprint.</p>
+      <div style="margin-top:var(--space-3);display:flex;gap:var(--space-3);flex-wrap:wrap"><button class="btn btn-primary" onclick="startSmartMode()">Start Smart Study →</button>${getExtensionQuestions().length ? '<button class="btn btn-secondary" onclick="startHkSprint()">HK &amp; AI Sprint (25Q)</button>' : ''}</div>
     </div>`;
   }
   
   const weakDomain = getWeakestDomain();
-  const weakTopics = getWeakTopics();
+  const weakTopics = getWeakTopics(true);
   const acc = getOverallAccuracy();
   let advice = '';
   
   if (acc < 50) {
-    advice = `Your overall accuracy is ${acc}%. Focus on understanding the fundamentals of each domain before attempting the mock exam. Smart Study mode will prioritize your weakest areas.`;
+    advice = `Your overall accuracy is ${acc}%. Focus on understanding the fundamentals of each CISA domain before attempting the mock exam. Smart Study mode will prioritize your weakest areas.`;
   } else if (acc < 70) {
     advice = `You're at ${acc}% accuracy. Domain ${weakDomain} (${DOMAINS[weakDomain].short}) needs the most attention. Keep drilling — the CISA passing score is approximately 450/800.`;
   } else {
@@ -745,7 +807,7 @@ function renderStudyRecommendation() {
   return `<div class="study-notes animate-in" style="max-width:800px;margin:var(--space-4) auto 0">
     <h4>💡 Study Recommendation</h4>
     <p>${advice}</p>
-    ${weakTopics.length > 0 ? `<p style="margin-top:var(--space-2)">Weakest topic: <strong>${weakTopics[0].topic.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</strong> at ${Math.round(weakTopics[0].accuracy*100)}% accuracy.</p>` : ''}
+    ${weakTopics.length > 0 ? `<p style="margin-top:var(--space-2)">Weakest CISA topic: <strong>${weakTopics[0].topic.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</strong> at ${Math.round(weakTopics[0].accuracy*100)}% accuracy.</p>` : ''}
   </div>`;
 }
 
@@ -870,27 +932,54 @@ function nextQuestion() {
   if (STATE.currentMode === 'smart') q = getSmartQuestion();
   else if (STATE.currentMode === 'weakness') q = getWeaknessQuestion();
   else if (STATE.currentMode === 'domain' && STATE.currentDomain) q = getDomainQuestion(STATE.currentDomain);
-  else if (STATE.currentMode === 'exam') { nextExamQuestion(); return; }
+  else if (STATE.currentMode === 'exam' || STATE.currentMode === 'hk_sprint') { nextExamQuestion(); return; }
   else q = getSmartQuestion();
   renderQuestion(q, STATE.currentMode);
 }
 
 // ============================================================
-// MOCK EXAM
+// MOCK EXAM (CISA Core D1-D5) & HK/AI SPRINT (D6-D8)
 // ============================================================
 
 function startExam() {
   STATE.currentMode = 'exam';
-  // Build 150-question exam proportional to domain weights
+  STATE.currentDomain = null;
+  STATE.examLabel = 'Mock Exam';
+  setActiveSidebarBtn('exam');
+  // Build 150-question exam proportional to official CISA D1-D5 domain weights
   const counts = {1:32, 2:27, 3:18, 4:35, 5:38}; // ~150 total matching weights
   let examQs = [];
-  const answered = new Set(Object.keys(STATE.answers).map(Number));
   for (let d = 1; d <= 5; d++) {
-    const pool = QUESTIONS.filter(q => q.domain === d);
-    const shuffled = pool.sort(() => Math.random() - 0.5);
+    const pool = getCoreQuestions().filter(q => q.domain === d);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
     examQs.push(...shuffled.slice(0, counts[d]));
   }
   STATE.examQuestions = examQs.sort(() => Math.random() - 0.5);
+  STATE.examIndex = 0;
+  STATE.examAnswers = {};
+  STATE.examStartTime = Date.now();
+  nextExamQuestion();
+}
+
+function startHkSprint() {
+  const ext = getExtensionQuestions();
+  if (ext.length === 0) {
+    renderDashboard();
+    return;
+  }
+  STATE.currentMode = 'hk_sprint';
+  STATE.currentDomain = null;
+  STATE.examLabel = 'HK & AI Sprint';
+  setActiveSidebarBtn('hk_sprint');
+  // Balanced 25Q sprint across D6 (9), D7 (8), D8 (8)
+  const counts = {6:9, 7:8, 8:8};
+  let sprintQs = [];
+  for (let d = 6; d <= 8; d++) {
+    const pool = ext.filter(q => q.domain === d);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    sprintQs.push(...shuffled.slice(0, counts[d]));
+  }
+  STATE.examQuestions = sprintQs.sort(() => Math.random() - 0.5);
   STATE.examIndex = 0;
   STATE.examAnswers = {};
   STATE.examStartTime = Date.now();
@@ -908,6 +997,7 @@ function nextExamQuestion() {
   const elapsed = Math.floor((Date.now() - STATE.examStartTime) / 1000);
   const mins = Math.floor(elapsed / 60);
   const secs = elapsed % 60;
+  const label = STATE.currentMode === 'hk_sprint' ? 'HK & AI Sprint' : 'Mock Exam';
   
   const html = `
     <div style="display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto var(--space-4)">
@@ -919,13 +1009,12 @@ function nextExamQuestion() {
     </div>`;
   
   document.getElementById('mainContent').innerHTML = html;
-  // Append question card after the progress bar
   const qHtml = document.createElement('div');
   qHtml.innerHTML = `
     <div class="question-card animate-in" id="qCard">
       <div class="question-meta">
         <span class="tag tag-domain">D${q.domain} · ${DOMAINS[q.domain]?.short || ''}</span>
-        <span class="tag tag-difficulty">📝 Mock Exam</span>
+        <span class="tag tag-difficulty">${STATE.currentMode === 'hk_sprint' ? '🇭🇰 ' : '📝 '}${label}</span>
       </div>
       <div class="question-text">${escapeHtml(q.question)}</div>
       <div class="options-list" id="optionsList">
@@ -947,27 +1036,27 @@ function nextExamQuestion() {
 }
 
 function showExamResults() {
-  const total = STATE.examQuestions.length;
-  const correct = Object.values(STATE.answers).filter((a,i) => {
-    const qId = STATE.examQuestions.find(q => STATE.answers[q.id]?.correct);
-    return a.correct;
-  }).length;
-  // Recount from exam questions only
+  const total = STATE.examQuestions.length || 1;
   let examCorrect = 0;
   STATE.examQuestions.forEach(q => {
     if (STATE.answers[q.id]?.correct) examCorrect++;
   });
   const pct = Math.round(examCorrect / total * 100);
-  const passed = pct >= 60; // approximate pass rate
+  const passed = pct >= 60;
+  const isSprint = STATE.currentMode === 'hk_sprint';
+  const heading = isSprint ? 'HK & AI Sprint Complete' : 'Mock Exam Complete';
+  const nextBtn = isSprint
+    ? `<button class="btn btn-secondary" onclick="startHkSprint()">Retry 25Q Sprint</button>`
+    : `<button class="btn btn-secondary" onclick="startSmartMode()">Continue Studying</button>`;
   
-  let html = `<div class="session-summary animate-in">
+  const html = `<div class="session-summary animate-in">
     <div style="font-size:3rem;margin-bottom:var(--space-4)">${passed ? '🎉' : '📚'}</div>
-    <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-2)">Mock Exam Complete</h2>
+    <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-2)">${heading}</h2>
     <div class="score" style="color:${passed?'var(--color-success)':'var(--color-error)'}">${examCorrect}/${total} (${pct}%)</div>
-    <p style="color:var(--color-text-muted);margin-bottom:var(--space-6)">${passed ? 'You passed! But keep studying to strengthen weak areas.' : 'Keep studying — focus on your weak domains and topics.'}</p>
-    <div style="display:flex;gap:var(--space-3);justify-content:center">
+    <p style="color:var(--color-text-muted);margin-bottom:var(--space-6)">${passed ? 'Solid run — review any missed justifications in the Dashboard to tighten weak controls.' : 'Keep drilling — review the option-level justifications and retry your weak domains.'}</p>
+    <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="showDashboard()">View Full Analysis</button>
-      <button class="btn btn-secondary" onclick="startSmartMode()">Continue Studying</button>
+      ${nextBtn}
     </div>
   </div>`;
   
@@ -979,38 +1068,43 @@ function showExamResults() {
 // ============================================================
 
 function renderModeSelect() {
-  const weakDomain = getWeakestDomain();
-  const weakTopics = getWeakTopics();
+  const weakTopics = getWeakTopics(true);
   const total = Object.keys(STATE.answers).length;
   const acc = getOverallAccuracy();
+  const hasExt = getExtensionQuestions().length > 0;
   
   let recommended = 'smart';
   if (total > 20 && weakTopics.length > 0 && acc < 65) recommended = 'weakness';
   if (total > 100 && acc >= 65) recommended = 'exam';
 
   const html = `
-    <div style="max-width:800px;margin:0 auto">
+    <div style="max-width:860px;margin:0 auto">
       <h2 style="font-size:var(--text-xl);margin-bottom:var(--space-2);text-align:center">Choose Study Mode</h2>
-      <p style="text-align:center;color:var(--color-text-muted);margin-bottom:var(--space-6)">Select how you want to study today</p>
+      <p style="text-align:center;color:var(--color-text-muted);margin-bottom:var(--space-6)">${getCoreQuestions().length} CISA Core${hasExt ? ' + ' + getExtensionQuestions().length + ' HK / ISO 42001 / CAMS' : ''} questions</p>
       <div class="mode-cards">
         <div class="mode-card ${recommended==='smart'?'recommended':''}" onclick="startSmartMode()">
           <div class="icon">🎯</div>
           <h3>Smart Study</h3>
-          <p>Adaptive algorithm selects questions strategically — prioritizes weak areas, retries wrong answers, and covers all domains proportionally.</p>
+          <p>Adaptive algorithm selects CISA Core (D1–D5) questions — prioritizes weak areas, retries wrong answers, and weights domains proportionally.</p>
           ${recommended==='smart'?'<div class="rec-badge">✦ Recommended for you</div>':''}
         </div>
         <div class="mode-card ${recommended==='weakness'?'recommended':''}" onclick="startWeaknessMode()">
           <div class="icon">🔥</div>
           <h3>Weakness Drill</h3>
-          <p>Exclusively targets your weakest topics and domains. ${weakTopics.length>0?'Found '+weakTopics.length+' weak topics.':'Complete more questions to identify weak areas.'}</p>
+          <p>Exclusively targets your weakest CISA Core topics and domains. ${weakTopics.length>0?'Found '+weakTopics.length+' weak topics.':'Complete more questions to identify weak areas.'}</p>
           ${recommended==='weakness'?'<div class="rec-badge">✦ Recommended — ${weakTopics.length} weak topics found</div>':''}
         </div>
         <div class="mode-card ${recommended==='exam'?'recommended':''}" onclick="startExam()">
           <div class="icon">📝</div>
           <h3>Mock Exam (150 Q)</h3>
-          <p>Simulates the real CISA exam with 150 questions proportional to domain weights. Timed with full review.</p>
+          <p>Simulates the real CISA exam with 150 questions proportional to D1–D5 domain weights. Timed with full review.</p>
           ${recommended==='exam'?'<div class="rec-badge">✦ Recommended — you\'re ready!</div>':''}
         </div>
+        ${hasExt ? `<div class="mode-card" onclick="startHkSprint()">
+          <div class="icon">🇭🇰</div>
+          <h3>HK &amp; AI Sprint (25 Q)</h3>
+          <p>Focused practitioner drill across SFC 2027 FIDO2, PDPO, Cap. 653, ISO/IEC 42001 &amp; CAMS / AML / Virtual Assets (D6–D8).</p>
+        </div>` : ''}
       </div>
     </div>`;
   
@@ -1054,6 +1148,7 @@ function setActiveSidebarBtn(mode) {
   else if (mode === 'weakness') document.querySelector('[data-mode="weakness"]')?.classList.add('active');
   else if (mode === 'exam') document.querySelector('[data-mode="exam"]')?.classList.add('active');
   else if (mode === 'review') document.querySelector('[data-mode="review"]')?.classList.add('active');
+  else if (mode === 'hk_sprint') document.querySelector('[data-mode="hk_sprint"]')?.classList.add('active');
   else if (mode.startsWith('d')) document.querySelector(`[data-domain="${mode.slice(1)}"]`)?.classList.add('active');
 }
 
@@ -1064,13 +1159,18 @@ function updateSidebarStats() {
   document.getElementById('sideAccuracy').textContent = total ? Math.round(correct/total*100) + '%' : '—';
   document.getElementById('sideStreak').textContent = STATE.streak;
   
-  for (let d = 1; d <= 5; d++) {
+  for (let d = 1; d <= 8; d++) {
     const s = STATE.domainStats[d];
     const badge = document.getElementById(`d${d}badge`);
-    if (badge && s && s.total > 0) {
-      const acc = Math.round(s.correct / s.total * 100);
-      badge.textContent = acc + '%';
-      badge.className = 'badge ' + (acc >= 70 ? 'strong' : acc >= 50 ? 'medium' : 'weak');
+    if (badge) {
+      if (s && s.total > 0) {
+        const acc = Math.round(s.correct / s.total * 100);
+        badge.textContent = acc + '%';
+        badge.className = 'badge ' + (acc >= 70 ? 'strong' : acc >= 50 ? 'medium' : 'weak');
+      } else {
+        badge.textContent = '—';
+        badge.className = 'badge';
+      }
     }
   }
 }
@@ -1089,13 +1189,43 @@ function escapeHtml(str) {
 }
 
 // ============================================================
-// PERSISTENCE (in-memory, with export/import)
+// PERSISTENCE (localStorage with in-memory fallback)
 // ============================================================
 
 function saveState() {
-  // Can't use localStorage in sandbox, keep in memory
-  // But we store a snapshot on the window for session persistence
-  window._cisaState = JSON.parse(JSON.stringify(STATE));
+  const snapshot = {
+    answers: STATE.answers,
+    domainStats: STATE.domainStats,
+    sessionCorrect: STATE.sessionCorrect,
+    sessionWrong: STATE.sessionWrong,
+    streak: STATE.streak,
+    maxStreak: STATE.maxStreak,
+    recentResults: STATE.recentResults,
+  };
+  window._cisaState = JSON.parse(JSON.stringify(snapshot));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+  } catch (e) {
+    // Restricted storage environment — in-memory fallback active
+  }
+}
+
+function loadState() {
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) {
+    saved = window._cisaState || null;
+  }
+  if (!saved || typeof saved !== 'object') return;
+  if (saved.answers && typeof saved.answers === 'object') STATE.answers = saved.answers;
+  if (saved.domainStats && typeof saved.domainStats === 'object') STATE.domainStats = saved.domainStats;
+  if (typeof saved.sessionCorrect === 'number') STATE.sessionCorrect = saved.sessionCorrect;
+  if (typeof saved.sessionWrong === 'number') STATE.sessionWrong = saved.sessionWrong;
+  if (typeof saved.streak === 'number') STATE.streak = saved.streak;
+  if (typeof saved.maxStreak === 'number') STATE.maxStreak = saved.maxStreak;
+  if (Array.isArray(saved.recentResults)) STATE.recentResults = saved.recentResults.slice(-10);
 }
 
 function resetProgress() {
@@ -1108,6 +1238,10 @@ function resetProgress() {
   STATE.maxStreak = 0;
   STATE.recentResults = [];
   STATE.weakTopics = [];
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (e) {}
+  window._cisaState = null;
   updateSidebarStats();
   updateStreakIndicator();
   renderModeSelect();
@@ -1118,20 +1252,22 @@ function resetProgress() {
 // ============================================================
 
 function initApp() {
-  // Event listeners
+  loadState();
+
   document.querySelectorAll('[data-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const mode = btn.dataset.mode;
       if (mode === 'smart') startSmartMode();
       else if (mode === 'weakness') startWeaknessMode();
       else if (mode === 'exam') startExam();
+      else if (mode === 'hk_sprint') startHkSprint();
       else if (mode === 'review') showDashboard();
     });
   });
   
   document.querySelectorAll('[data-domain]').forEach(btn => {
     btn.addEventListener('click', () => {
-      startDomainMode(parseInt(btn.dataset.domain));
+      startDomainMode(parseInt(btn.dataset.domain, 10));
     });
   });
   
@@ -1165,26 +1301,45 @@ function initApp() {
   });
 
   updateSidebarStats();
+  updateStreakIndicator();
   renderModeSelect();
 }
 
-// Load questions from embedded data or external JSON
+// Load CISA Core + optional HK/AI/CAMS extension question bank
 async function loadQuestions() {
-  try {
-    const resp = await fetch('./cisa_question_bank.json');
-    if (resp.ok) {
-      QUESTIONS = await resp.json();
-    }
-  } catch(e) {
-    console.log('Fetch failed, using embedded data');
+  let coreQs = [];
+  let extQs = [];
+  const fetchJson = async (url) => {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    return resp.json();
+  };
+
+  const results = await Promise.allSettled([
+    fetchJson('./cisa_question_bank.json'),
+    fetchJson('./hk_compliance_bank.json')
+  ]);
+
+  if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) {
+    coreQs = results[0].value;
   }
-  
-  if (QUESTIONS.length === 0) {
+  if (results[1].status === 'fulfilled' && Array.isArray(results[1].value)) {
+    extQs = results[1].value;
+  }
+
+  QUESTIONS = [...coreQs, ...extQs];
+
+  if (coreQs.length === 0) {
     document.getElementById('loading').innerHTML = `
       <h2>⚠️ Question Bank Not Found</h2>
       <p style="max-width:400px;text-align:center">Place <code>cisa_question_bank.json</code> in the same folder as this HTML file, then reload.</p>
       <button class="btn btn-primary" style="margin-top:var(--space-4)" onclick="location.reload()">Retry</button>`;
     return;
+  }
+
+  const extTrackSection = document.getElementById('extTrackSection');
+  if (extTrackSection && extQs.length === 0) {
+    extTrackSection.style.display = 'none';
   }
   
   document.getElementById('loading').style.display = 'none';
